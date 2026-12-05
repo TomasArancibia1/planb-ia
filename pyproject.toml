@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "planb-ia"
+version = "0.1.0"
+description = "Plan B: un mini Claude local para seguir trabajando con IAs gratuitas y abiertas."
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Tomás Arancibia de Groote" }]
+readme = "README.md"
+keywords = ["llm", "ai-agent", "local-first", "security", "ollama", "groq", "mcp", "failover"]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Software Development",
+]
+
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
+    "httpx>=0.27",
+    "python-dotenv>=1.0",
+    "pydantic>=2.9",
+    "openpyxl>=3.1",
+    "pypdf>=5.0",
+    "tzdata>=2024.1; sys_platform == 'win32'",
+]
+
+[project.urls]
+Homepage = "https://github.com/TomasArancibia1/planb-ia"
+Issues = "https://github.com/TomasArancibia1/planb-ia/issues"
+Changelog = "https://github.com/TomasArancibia1/planb-ia/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.8",
+    "playwright>=1.48",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["planb"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "ASYNC", "C4", "PTH", "RUF"]
+# E501: el formateador decide el corte; los mensajes de error en español son largos.
+# B008: FastAPI usa Depends() y Query() como valor por defecto.
+# RUF001-003: el texto en español lleva comillas y guiones tipográficos a propósito.
+# ASYNC109: `timeout` es el nombre del parámetro en el contrato de stream_chat.
+ignore = ["E501", "B008", "RUF001", "RUF002", "RUF003", "ASYNC109"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]

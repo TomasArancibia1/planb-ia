@@ -1,0 +1,4698 @@
+{
+ "version": 1,
+ "revisado": "2026-10-08",
+ "descripcion": "Catálogo de modelos de chat de los proveedores gratuitos de Plan B. Investigado en documentación y fichas oficiales el 2026-10-08. Los campos null significan «no lo dice la fuente». Las etiquetas son una orientación del catálogo; las insignias medidas salen de medidas.json.",
+ "etiquetas": [
+  "código",
+  "razonamiento",
+  "agente",
+  "español",
+  "rápido",
+  "contexto largo",
+  "visión",
+  "texto creativo",
+  "resumen y extracción",
+  "traducción",
+  "general"
+ ],
+ "umbral_contexto_largo": 500000,
+ "modelos": [
+  {
+   "provider": "groq",
+   "id": "openai/gpt-oss-120b",
+   "nombre": "GPT-OSS 120B",
+   "familia": "GPT-OSS",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 117,
+   "activos_b": 5.1,
+   "contexto": 131072,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "razonamiento",
+    "agente",
+    "rápido",
+    "código"
+   ],
+   "bueno_para": "razonamiento y agentes",
+   "fuente": "https://console.groq.com/docs/model/openai/gpt-oss-120b",
+   "verificado": true,
+   "estado": "vigente",
+   "tps": 500,
+   "nota": "Groq lo describe para investigación avanzada, herramientas autónomas y aplicaciones con agentes; sin llamadas a herramientas en paralelo."
+  },
+  {
+   "provider": "groq",
+   "id": "openai/gpt-oss-20b",
+   "nombre": "GPT-OSS 20B",
+   "familia": "GPT-OSS",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 21,
+   "activos_b": 3.6,
+   "contexto": 131072,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "razonamiento",
+    "agente",
+    "rápido"
+   ],
+   "bueno_para": "rápido, razonamiento ligero",
+   "fuente": "https://console.groq.com/docs/models",
+   "verificado": true,
+   "estado": "vigente",
+   "tps": 1000,
+   "nota": "Más rápido y más pequeño que el 120B; sin llamadas a herramientas en paralelo."
+  },
+  {
+   "provider": "groq",
+   "id": "qwen/qwen3.8-27b",
+   "nombre": "Qwen3.8 27B",
+   "familia": "Qwen",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 27,
+   "activos_b": null,
+   "contexto": 131072,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "código",
+    "agente",
+    "razonamiento",
+    "visión",
+    "rápido"
+   ],
+   "bueno_para": "código y agentes con visión",
+   "fuente": "https://console.groq.com/docs/model/qwen/qwen3.8-27b",
+   "verificado": true,
+   "estado": "preview",
+   "tps": 450,
+   "nota": "Preview en Groq; hasta 3 imágenes por petición. Licencia según la ficha de Hugging Face (Qwen/Qwen3.8-27B)."
+  },
+  {
+   "provider": "groq",
+   "id": "allam-2-7b",
+   "nombre": "ALLaM 2 7B",
+   "familia": "ALLaM",
+   "abierto": null,
+   "licencia": "Términos de servicio de Humain (verificar si hay pesos abiertos)",
+   "params_b": 7,
+   "activos_b": null,
+   "contexto": 4096,
+   "herramientas": null,
+   "espanol": false,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "árabe e inglés",
+   "fuente": "https://console.groq.com/docs/model/allam-2-7b",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "Bilingüe árabe-inglés; contexto de solo 4.096 tokens. Groq lista solo modo JSON, sin herramientas."
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-3.5-flash-lite",
+   "nombre": "Gemini 3.5 Flash-Lite",
+   "familia": "Gemini",
+   "abierto": false,
+   "licencia": "Propietaria (Google)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": 1048576,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen",
+    "video",
+    "audio",
+    "pdf"
+   ],
+   "etiquetas": [
+    "rápido",
+    "resumen y extracción",
+    "agente",
+    "visión",
+    "contexto largo"
+   ],
+   "bueno_para": "rápido, documentos y subagentes",
+   "fuente": "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
+   "verificado": true,
+   "estado": "vigente"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-3.1-flash-lite",
+   "nombre": "Gemini 3.1 Flash-Lite",
+   "familia": "Gemini",
+   "abierto": false,
+   "licencia": "Propietaria (Google)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": 1048576,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen",
+    "video",
+    "audio",
+    "pdf"
+   ],
+   "etiquetas": [
+    "rápido",
+    "traducción",
+    "resumen y extracción",
+    "visión",
+    "contexto largo"
+   ],
+   "bueno_para": "traducción y resumen en volumen",
+   "fuente": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite",
+   "verificado": true,
+   "estado": "vigente"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-3.5-flash",
+   "nombre": "Gemini 3.5 Flash",
+   "familia": "Gemini",
+   "abierto": false,
+   "licencia": "Propietaria (Google)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": 1048576,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen",
+    "video",
+    "audio",
+    "pdf"
+   ],
+   "etiquetas": [
+    "agente",
+    "razonamiento",
+    "visión",
+    "contexto largo"
+   ],
+   "bueno_para": "agentes y tareas largas",
+   "fuente": "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash",
+   "verificado": true,
+   "estado": "vigente"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-3.6-flash",
+   "nombre": "Gemini 3.6 Flash",
+   "familia": "Gemini",
+   "abierto": false,
+   "licencia": "Propietaria (Google)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": 1048576,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen",
+    "video",
+    "audio",
+    "pdf"
+   ],
+   "etiquetas": [
+    "código",
+    "agente",
+    "razonamiento",
+    "visión",
+    "contexto largo"
+   ],
+   "bueno_para": "código y agentes",
+   "fuente": "https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash",
+   "verificado": true,
+   "estado": "vigente"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-3.7-flash",
+   "nombre": "Gemini 3.7 Flash",
+   "familia": "Gemini",
+   "abierto": false,
+   "licencia": "Propietaria (Google)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": 1048576,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen",
+    "video",
+    "audio",
+    "pdf"
+   ],
+   "etiquetas": [
+    "razonamiento",
+    "agente",
+    "visión",
+    "contexto largo"
+   ],
+   "bueno_para": "razonamiento multimodal",
+   "fuente": "https://ai.google.dev/gemini-api/docs/models/gemini-3.7-flash",
+   "verificado": true,
+   "estado": "vigente"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-3.8-flash",
+   "nombre": "Gemini 3.8 Flash",
+   "familia": "Gemini",
+   "abierto": false,
+   "licencia": "Propietaria (Google)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": 1048576,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen",
+    "video",
+    "audio",
+    "pdf"
+   ],
+   "etiquetas": [
+    "código",
+    "agente",
+    "razonamiento",
+    "visión",
+    "contexto largo"
+   ],
+   "bueno_para": "ingeniería de software y agentes",
+   "fuente": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
+   "verificado": true,
+   "estado": "vigente"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-3-flash-preview",
+   "nombre": "Gemini 3 Flash (preview)",
+   "familia": "Gemini",
+   "abierto": false,
+   "licencia": "Propietaria (Google)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": 1048576,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen",
+    "video",
+    "audio",
+    "pdf"
+   ],
+   "etiquetas": [
+    "código",
+    "agente",
+    "razonamiento",
+    "visión",
+    "contexto largo"
+   ],
+   "bueno_para": "código y agentes multimodales",
+   "fuente": "https://ai.google.dev/gemini-api/docs/models/gemini-3-flash-preview",
+   "verificado": true,
+   "estado": "preview"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-3.1-pro-preview",
+   "nombre": "Gemini 3.1 Pro (preview)",
+   "familia": "Gemini",
+   "abierto": false,
+   "licencia": "Propietaria (Google)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": 1048576,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen",
+    "video",
+    "audio",
+    "pdf"
+   ],
+   "etiquetas": [
+    "código",
+    "agente",
+    "razonamiento",
+    "visión",
+    "contexto largo"
+   ],
+   "bueno_para": "ingeniería de software y agentes",
+   "fuente": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview",
+   "verificado": true,
+   "estado": "preview"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-3.1-pro-preview-customtools",
+   "nombre": "Gemini 3.1 Pro (herramientas propias)",
+   "familia": "Gemini",
+   "abierto": false,
+   "licencia": "Propietaria (Google)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": 1048576,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen",
+    "video",
+    "audio",
+    "pdf"
+   ],
+   "etiquetas": [
+    "agente",
+    "código",
+    "razonamiento",
+    "visión",
+    "contexto largo"
+   ],
+   "bueno_para": "agentes con herramientas propias",
+   "fuente": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview",
+   "verificado": true,
+   "estado": "preview",
+   "nota": "Variante que prioriza tus herramientas personalizadas sobre bash; puede rendir peor en tareas sin herramientas."
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-2.5-pro",
+   "nombre": "Gemini 2.5 Pro",
+   "familia": "Gemini",
+   "abierto": false,
+   "licencia": "Propietaria (Google)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": 1048576,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen",
+    "video",
+    "audio",
+    "pdf"
+   ],
+   "etiquetas": [
+    "razonamiento",
+    "código",
+    "agente",
+    "visión",
+    "contexto largo"
+   ],
+   "bueno_para": "razonamiento, código y STEM",
+   "fuente": "https://ai.google.dev/gemini-api/docs/models/gemini-2.5-pro",
+   "verificado": true,
+   "estado": "legado",
+   "nota": "Google limita los modelos 2.5 a cuentas que ya los usaron; en una cuenta nueva puede responder 403 o 404."
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-2.5-flash",
+   "nombre": "Gemini 2.5 Flash",
+   "familia": "Gemini",
+   "abierto": false,
+   "licencia": "Propietaria (Google)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": 1048576,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen",
+    "video",
+    "audio",
+    "pdf"
+   ],
+   "etiquetas": [
+    "rápido",
+    "razonamiento",
+    "agente",
+    "visión",
+    "contexto largo"
+   ],
+   "bueno_para": "rápido con razonamiento",
+   "fuente": "https://ai.google.dev/gemini-api/docs/models/gemini-2.5-flash",
+   "verificado": true,
+   "estado": "legado",
+   "nota": "Google limita los modelos 2.5 a cuentas que ya los usaron; en una cuenta nueva puede responder 403 o 404."
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-2.5-flash-lite",
+   "nombre": "Gemini 2.5 Flash-Lite",
+   "familia": "Gemini",
+   "abierto": false,
+   "licencia": "Propietaria (Google)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "rápido",
+    "general"
+   ],
+   "bueno_para": "rápido y liviano (sin evaluar)",
+   "fuente": "https://ai.google.dev/gemini-api/docs/models/gemini-2.5-flash",
+   "verificado": false,
+   "estado": "legado",
+   "nota": "La página de modelos lo lista pero no detalla sus capacidades. Mismo límite de acceso que los otros 2.5."
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-flash-latest",
+   "nombre": "Gemini Flash (alias)",
+   "familia": "Gemini",
+   "abierto": false,
+   "licencia": "Propietaria (Google)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "alias de Google (sin evaluar)",
+   "fuente": "https://ai.google.dev/gemini-api/docs/",
+   "verificado": false,
+   "estado": "vigente",
+   "nota": "Alias móvil: la documentación revisada no dice a qué modelo apunta hoy (verificar). Medición recomendada."
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-flash-lite-latest",
+   "nombre": "Gemini Flash-Lite (alias)",
+   "familia": "Gemini",
+   "abierto": false,
+   "licencia": "Propietaria (Google)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "alias de Google (sin evaluar)",
+   "fuente": "https://ai.google.dev/gemini-api/docs/",
+   "verificado": false,
+   "estado": "vigente",
+   "nota": "Alias móvil: la documentación revisada no dice a qué modelo apunta hoy (verificar). Medición recomendada."
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-pro-latest",
+   "nombre": "Gemini Pro (alias)",
+   "familia": "Gemini",
+   "abierto": false,
+   "licencia": "Propietaria (Google)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "alias de Google (sin evaluar)",
+   "fuente": "https://ai.google.dev/gemini-api/docs/",
+   "verificado": false,
+   "estado": "vigente",
+   "nota": "Alias móvil: la documentación revisada no dice a qué modelo apunta hoy (verificar). Medición recomendada."
+  },
+  {
+   "provider": "gemini",
+   "id": "gemma-4-26b-a4b-it",
+   "nombre": "Gemma 4 26B A4B",
+   "familia": "Gemma",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 25.2,
+   "activos_b": 3.8,
+   "contexto": 262144,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen",
+    "video"
+   ],
+   "etiquetas": [
+    "razonamiento",
+    "agente",
+    "visión",
+    "código",
+    "rápido"
+   ],
+   "bueno_para": "agentes y visión, eficiente",
+   "fuente": "https://openrouter.ai/google/gemma-4-26b-a4b-it:free",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "Mezcla de expertos con modo de razonamiento configurable; Google la describe para razonamiento de alto caudal."
+  },
+  {
+   "provider": "gemini",
+   "id": "gemma-4-31b-it",
+   "nombre": "Gemma 4 31B",
+   "familia": "Gemma",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 30.7,
+   "activos_b": null,
+   "contexto": 262144,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "código",
+    "razonamiento",
+    "agente",
+    "visión"
+   ],
+   "bueno_para": "código y razonamiento",
+   "fuente": "https://huggingface.co/google/gemma-4-31B-it",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "Denso; razonamiento configurable; la ficha dice 35+ idiomas de fábrica y 140+ en preentrenamiento, sin nombrar el español."
+  },
+  {
+   "provider": "mistral",
+   "id": "ministral-3b-2512",
+   "nombre": "Ministral 3 3B",
+   "familia": "Ministral 3",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 4,
+   "activos_b": null,
+   "contexto": 262144,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "rápido",
+    "resumen y extracción",
+    "visión",
+    "español",
+    "agente"
+   ],
+   "bueno_para": "ligero: extracción y clasificación",
+   "fuente": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512",
+   "verificado": true,
+   "estado": "vigente"
+  },
+  {
+   "provider": "mistral",
+   "id": "ministral-3b-latest",
+   "nombre": "Ministral 3 3B (alias)",
+   "familia": "Ministral 3",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 4,
+   "activos_b": null,
+   "contexto": 262144,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "rápido",
+    "resumen y extracción",
+    "visión",
+    "español",
+    "agente"
+   ],
+   "bueno_para": "ligero: extracción y clasificación",
+   "fuente": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512",
+   "verificado": false,
+   "estado": "vigente",
+   "alias_de": "ministral-3b-2512",
+   "nota": "Alias: la documentación no dice a qué versión apunta hoy (verificar). Se asume la versión 2512."
+  },
+  {
+   "provider": "mistral",
+   "id": "ministral-8b-2512",
+   "nombre": "Ministral 3 8B",
+   "familia": "Ministral 3",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 9,
+   "activos_b": null,
+   "contexto": 262144,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "rápido",
+    "traducción",
+    "visión",
+    "español",
+    "agente"
+   ],
+   "bueno_para": "asistente ligero y traducción",
+   "fuente": "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512",
+   "verificado": true,
+   "estado": "vigente"
+  },
+  {
+   "provider": "mistral",
+   "id": "ministral-8b-latest",
+   "nombre": "Ministral 3 8B (alias)",
+   "familia": "Ministral 3",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 9,
+   "activos_b": null,
+   "contexto": 262144,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "rápido",
+    "traducción",
+    "visión",
+    "español",
+    "agente"
+   ],
+   "bueno_para": "asistente ligero y traducción",
+   "fuente": "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512",
+   "verificado": false,
+   "estado": "vigente",
+   "alias_de": "ministral-8b-2512",
+   "nota": "Alias: la documentación no dice a qué versión apunta hoy (verificar). Se asume la versión 2512."
+  },
+  {
+   "provider": "mistral",
+   "id": "ministral-14b-2512",
+   "nombre": "Ministral 3 14B",
+   "familia": "Ministral 3",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 14,
+   "activos_b": null,
+   "contexto": 262144,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "español",
+    "visión",
+    "agente",
+    "general"
+   ],
+   "bueno_para": "chat y agentes locales",
+   "fuente": "https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512",
+   "verificado": true,
+   "estado": "vigente"
+  },
+  {
+   "provider": "mistral",
+   "id": "ministral-14b-latest",
+   "nombre": "Ministral 3 14B (alias)",
+   "familia": "Ministral 3",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 14,
+   "activos_b": null,
+   "contexto": 262144,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "español",
+    "visión",
+    "agente",
+    "general"
+   ],
+   "bueno_para": "chat y agentes locales",
+   "fuente": "https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512",
+   "verificado": false,
+   "estado": "vigente",
+   "alias_de": "ministral-14b-2512",
+   "nota": "Alias: la documentación no dice a qué versión apunta hoy (verificar). Se asume la versión 2512."
+  },
+  {
+   "provider": "mistral",
+   "id": "mistral-small-2603",
+   "nombre": "Mistral Small 4",
+   "familia": "Mistral Small",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 119,
+   "activos_b": 6.5,
+   "contexto": 262144,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "código",
+    "razonamiento",
+    "agente",
+    "visión",
+    "español",
+    "general"
+   ],
+   "bueno_para": "general: chat, código, agentes",
+   "fuente": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "Modo de razonamiento activable por petición (reasoning_effort none o high)."
+  },
+  {
+   "provider": "mistral",
+   "id": "mistral-small-latest",
+   "nombre": "Mistral Small 4 (alias)",
+   "familia": "Mistral Small",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 119,
+   "activos_b": 6.5,
+   "contexto": 262144,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "código",
+    "razonamiento",
+    "agente",
+    "visión",
+    "español",
+    "general"
+   ],
+   "bueno_para": "general: chat, código, agentes",
+   "fuente": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603",
+   "verificado": false,
+   "estado": "vigente",
+   "nota": "Alias: la documentación no dice a qué versión apunta hoy (verificar). Se asume Small 4.",
+   "alias_de": "mistral-small-2603"
+  },
+  {
+   "provider": "mistral",
+   "id": "mistral-medium-2604",
+   "nombre": "Mistral Medium 3.5",
+   "familia": "Mistral Medium",
+   "abierto": true,
+   "licencia": "MIT modificada (con excepciones para empresas de gran facturación)",
+   "params_b": 128,
+   "activos_b": null,
+   "contexto": 262144,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "código",
+    "agente",
+    "razonamiento",
+    "visión",
+    "español"
+   ],
+   "bueno_para": "código y agentes",
+   "fuente": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "Denso de 128B; Mistral lo posiciona para uso agéntico y de programación. Razonamiento activable por petición."
+  },
+  {
+   "provider": "mistral",
+   "id": "mistral-medium-3-5",
+   "nombre": "Mistral Medium 3.5 (alias)",
+   "familia": "Mistral Medium",
+   "abierto": true,
+   "licencia": "MIT modificada (con excepciones para empresas de gran facturación)",
+   "params_b": 128,
+   "activos_b": null,
+   "contexto": 262144,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "código",
+    "agente",
+    "razonamiento",
+    "visión",
+    "español"
+   ],
+   "bueno_para": "código y agentes",
+   "fuente": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "Denso de 128B; Mistral lo posiciona para uso agéntico y de programación. Razonamiento activable por petición.",
+   "alias_de": "mistral-medium-2604"
+  },
+  {
+   "provider": "mistral",
+   "id": "mistral-medium-3.5",
+   "nombre": "Mistral Medium 3.5 (alias)",
+   "familia": "Mistral Medium",
+   "abierto": true,
+   "licencia": "MIT modificada (con excepciones para empresas de gran facturación)",
+   "params_b": 128,
+   "activos_b": null,
+   "contexto": 262144,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "código",
+    "agente",
+    "razonamiento",
+    "visión",
+    "español"
+   ],
+   "bueno_para": "código y agentes",
+   "fuente": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B",
+   "verificado": false,
+   "estado": "vigente",
+   "nota": "Alias: la documentación no dice a qué versión apunta hoy (verificar). Se asume Medium 3.5.",
+   "alias_de": "mistral-medium-2604"
+  },
+  {
+   "provider": "mistral",
+   "id": "mistral-medium-latest",
+   "nombre": "Mistral Medium 3.5 (alias)",
+   "familia": "Mistral Medium",
+   "abierto": true,
+   "licencia": "MIT modificada (con excepciones para empresas de gran facturación)",
+   "params_b": 128,
+   "activos_b": null,
+   "contexto": 262144,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "código",
+    "agente",
+    "razonamiento",
+    "visión",
+    "español"
+   ],
+   "bueno_para": "código y agentes",
+   "fuente": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B",
+   "verificado": false,
+   "estado": "vigente",
+   "nota": "Alias: la documentación no dice a qué versión apunta hoy (verificar). Se asume Medium 3.5.",
+   "alias_de": "mistral-medium-2604"
+  },
+  {
+   "provider": "mistral",
+   "id": "mistral-medium",
+   "nombre": "Mistral Medium 3.5 (alias)",
+   "familia": "Mistral Medium",
+   "abierto": true,
+   "licencia": "MIT modificada (con excepciones para empresas de gran facturación)",
+   "params_b": 128,
+   "activos_b": null,
+   "contexto": 262144,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "código",
+    "agente",
+    "razonamiento",
+    "visión",
+    "español"
+   ],
+   "bueno_para": "código y agentes",
+   "fuente": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B",
+   "verificado": false,
+   "estado": "vigente",
+   "nota": "Alias: la documentación no dice a qué versión apunta hoy (verificar). Se asume Medium 3.5.",
+   "alias_de": "mistral-medium-2604"
+  },
+  {
+   "provider": "mistral",
+   "id": "mistral-medium-3",
+   "nombre": "Mistral Medium 3 (id antiguo)",
+   "familia": "Mistral Medium",
+   "abierto": null,
+   "licencia": "(verificar)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "general (sin evaluar)",
+   "fuente": "https://docs.mistral.ai/models/",
+   "verificado": false,
+   "estado": "legado",
+   "nota": "La documentación marca Medium 3 (25.05) como descontinuado; este id puede ser un alias. Medición recomendada."
+  },
+  {
+   "provider": "mistral",
+   "id": "codestral-2508",
+   "nombre": "Codestral 25.08",
+   "familia": "Codestral",
+   "abierto": false,
+   "licencia": "Propietaria (Premier de Mistral)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": 128000,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "código",
+    "rápido"
+   ],
+   "bueno_para": "código y relleno (FIM)",
+   "fuente": "https://docs.mistral.ai/models/codestral-25-08",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "Mistral lo describe para tareas de baja latencia y alta frecuencia como FIM y generación de código."
+  },
+  {
+   "provider": "mistral",
+   "id": "codestral-latest",
+   "nombre": "Codestral 25.08 (alias)",
+   "familia": "Codestral",
+   "abierto": false,
+   "licencia": "Propietaria (Premier de Mistral)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": 128000,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "código",
+    "rápido"
+   ],
+   "bueno_para": "código y relleno (FIM)",
+   "fuente": "https://docs.mistral.ai/models/codestral-25-08",
+   "verificado": false,
+   "estado": "vigente",
+   "nota": "Mistral lo describe para tareas de baja latencia y alta frecuencia como FIM y generación de código.",
+   "alias_de": "codestral-2508"
+  },
+  {
+   "provider": "mistral",
+   "id": "mistral-code-latest",
+   "nombre": "mistral-code-latest",
+   "familia": "Mistral (alias de producto)",
+   "abierto": null,
+   "licencia": "(verificar)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "general (sin evaluar)",
+   "fuente": "https://docs.mistral.ai/getting-started/models/models_overview/",
+   "verificado": false,
+   "estado": "vigente",
+   "nota": "Alias ligado a productos de Mistral (Vibe CLI/código). La documentación revisada no dice qué modelo hay detrás (verificar)."
+  },
+  {
+   "provider": "mistral",
+   "id": "mistral-vibe-cli-fast",
+   "nombre": "mistral-vibe-cli-fast",
+   "familia": "Mistral (alias de producto)",
+   "abierto": null,
+   "licencia": "(verificar)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "general (sin evaluar)",
+   "fuente": "https://docs.mistral.ai/getting-started/models/models_overview/",
+   "verificado": false,
+   "estado": "vigente",
+   "nota": "Alias ligado a productos de Mistral (Vibe CLI/código). La documentación revisada no dice qué modelo hay detrás (verificar)."
+  },
+  {
+   "provider": "mistral",
+   "id": "mistral-vibe-cli-latest",
+   "nombre": "mistral-vibe-cli-latest",
+   "familia": "Mistral (alias de producto)",
+   "abierto": null,
+   "licencia": "(verificar)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "general (sin evaluar)",
+   "fuente": "https://docs.mistral.ai/getting-started/models/models_overview/",
+   "verificado": false,
+   "estado": "vigente",
+   "nota": "Alias ligado a productos de Mistral (Vibe CLI/código). La documentación revisada no dice qué modelo hay detrás (verificar)."
+  },
+  {
+   "provider": "mistral",
+   "id": "mistral-vibe-cli-with-tools",
+   "nombre": "mistral-vibe-cli-with-tools",
+   "familia": "Mistral (alias de producto)",
+   "abierto": null,
+   "licencia": "(verificar)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "general (sin evaluar)",
+   "fuente": "https://docs.mistral.ai/getting-started/models/models_overview/",
+   "verificado": false,
+   "estado": "vigente",
+   "nota": "Alias ligado a productos de Mistral (Vibe CLI/código). La documentación revisada no dice qué modelo hay detrás (verificar)."
+  },
+  {
+   "provider": "mistral",
+   "id": "magistral-medium-latest",
+   "nombre": "magistral-medium-latest",
+   "familia": "Magistral",
+   "abierto": null,
+   "licencia": "(verificar)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": 128000,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [],
+   "bueno_para": "descontinuado: usa Medium 3.5",
+   "fuente": "https://docs.mistral.ai/models/magistral-medium-1-2-25-09",
+   "verificado": false,
+   "estado": "descontinuado",
+   "nota": "Mistral marcó Magistral Medium 1.2 como descontinuado el 22-05-2026 y recomienda Mistral Medium 3.5."
+  },
+  {
+   "provider": "mistral",
+   "id": "magistral-small-latest",
+   "nombre": "magistral-small-latest",
+   "familia": "Magistral",
+   "abierto": null,
+   "licencia": "(verificar)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": 128000,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [],
+   "bueno_para": "descontinuado: usa Medium 3.5",
+   "fuente": "https://docs.mistral.ai/models/magistral-medium-1-2-25-09",
+   "verificado": false,
+   "estado": "descontinuado",
+   "nota": "Mistral marcó Magistral Medium 1.2 como descontinuado el 22-05-2026 y recomienda Mistral Medium 3.5."
+  },
+  {
+   "provider": "mistral",
+   "id": "labs-leanstral-1-5",
+   "nombre": "Leanstral 1.5",
+   "familia": "Leanstral",
+   "abierto": null,
+   "licencia": "(verificar)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [],
+   "bueno_para": "descontinuado: sin evaluar",
+   "fuente": "https://docs.mistral.ai/models/",
+   "verificado": false,
+   "estado": "descontinuado",
+   "nota": "Aparece en la lista de modelos descontinuados de Mistral."
+  },
+  {
+   "provider": "mistral",
+   "id": "labs-leanstral-1-5-1",
+   "nombre": "Leanstral 1.5",
+   "familia": "Leanstral",
+   "abierto": null,
+   "licencia": "(verificar)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [],
+   "bueno_para": "descontinuado: sin evaluar",
+   "fuente": "https://docs.mistral.ai/models/",
+   "verificado": false,
+   "estado": "descontinuado",
+   "nota": "Aparece en la lista de modelos descontinuados de Mistral."
+  },
+  {
+   "provider": "cohere",
+   "id": "command-a-03-2025",
+   "nombre": "Command A",
+   "familia": "Command A",
+   "abierto": true,
+   "licencia": "CC-BY-NC 4.0 (pesos abiertos solo para uso no comercial)",
+   "params_b": 111,
+   "activos_b": null,
+   "contexto": 256000,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "agente",
+    "español",
+    "resumen y extracción",
+    "código"
+   ],
+   "bueno_para": "agentes y RAG en español",
+   "fuente": "https://huggingface.co/CohereLabs/c4ai-command-a-03-2025",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "Entrenado para uso de herramientas conversacional y para el paso final de RAG; 23 idiomas incluido el español."
+  },
+  {
+   "provider": "cohere",
+   "id": "command-a-plus-05-2026",
+   "nombre": "Command A+",
+   "familia": "Command A",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 218,
+   "activos_b": 25,
+   "contexto": 128000,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "agente",
+    "razonamiento",
+    "español",
+    "visión"
+   ],
+   "bueno_para": "agentes multilingües",
+   "fuente": "https://huggingface.co/CohereLabs/command-a-plus-05-2026",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "MoE de 218B con 25B activos; entrenado en 48 idiomas, español incluido."
+  },
+  {
+   "provider": "cohere",
+   "id": "command-a-reasoning-08-2025",
+   "nombre": "Command A Reasoning",
+   "familia": "Command A",
+   "abierto": true,
+   "licencia": "CC-BY-NC 4.0 (pesos abiertos solo para uso no comercial)",
+   "params_b": 111,
+   "activos_b": null,
+   "contexto": 256000,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "razonamiento",
+    "agente",
+    "español"
+   ],
+   "bueno_para": "razonamiento y agentes",
+   "fuente": "https://huggingface.co/CohereLabs/command-a-reasoning-08-2025",
+   "verificado": true,
+   "estado": "vigente"
+  },
+  {
+   "provider": "cohere",
+   "id": "command-a-translate-08-2025",
+   "nombre": "Command A Translate",
+   "familia": "Command A",
+   "abierto": true,
+   "licencia": "CC-BY-NC 4.0 (pesos abiertos solo para uso no comercial)",
+   "params_b": 111,
+   "activos_b": null,
+   "contexto": 8000,
+   "herramientas": null,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "traducción",
+    "español"
+   ],
+   "bueno_para": "traducción (23 idiomas)",
+   "fuente": "https://huggingface.co/CohereLabs/command-a-translate-08-2025",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "Contexto de solo 8k; pensado para traducción automática."
+  },
+  {
+   "provider": "cohere",
+   "id": "command-a-vision-07-2025",
+   "nombre": "Command A Vision",
+   "familia": "Command A",
+   "abierto": true,
+   "licencia": "CC-BY-NC 4.0 (pesos abiertos solo para uso no comercial)",
+   "params_b": 112,
+   "activos_b": null,
+   "contexto": 128000,
+   "herramientas": null,
+   "espanol": true,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "visión",
+    "español",
+    "resumen y extracción"
+   ],
+   "bueno_para": "gráficos, tablas y documentos",
+   "fuente": "https://huggingface.co/CohereLabs/command-a-vision-07-2025",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "La ficha lo configura en 32k aunque soporta 128k."
+  },
+  {
+   "provider": "cohere",
+   "id": "command-r-08-2024",
+   "nombre": "Command R (08-2024)",
+   "familia": "Command R",
+   "abierto": true,
+   "licencia": "CC-BY-NC 4.0 (pesos abiertos solo para uso no comercial)",
+   "params_b": 32,
+   "activos_b": null,
+   "contexto": 128000,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "resumen y extracción",
+    "español",
+    "agente",
+    "general"
+   ],
+   "bueno_para": "RAG y resumen",
+   "fuente": "https://huggingface.co/CohereLabs/c4ai-command-r-08-2024",
+   "verificado": true,
+   "estado": "vigente"
+  },
+  {
+   "provider": "cohere",
+   "id": "command-r-plus-08-2024",
+   "nombre": "Command R+ (08-2024)",
+   "familia": "Command R",
+   "abierto": true,
+   "licencia": "CC-BY-NC 4.0 (pesos abiertos solo para uso no comercial)",
+   "params_b": 104,
+   "activos_b": null,
+   "contexto": 128000,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "resumen y extracción",
+    "español",
+    "agente",
+    "general"
+   ],
+   "bueno_para": "RAG con citas de fuentes",
+   "fuente": "https://huggingface.co/CohereLabs/c4ai-command-r-plus-08-2024",
+   "verificado": true,
+   "estado": "vigente"
+  },
+  {
+   "provider": "cohere",
+   "id": "command-r7b-12-2024",
+   "nombre": "Command R7B",
+   "familia": "Command R",
+   "abierto": true,
+   "licencia": "CC-BY-NC 4.0 (pesos abiertos solo para uso no comercial)",
+   "params_b": 7,
+   "activos_b": null,
+   "contexto": 128000,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "rápido",
+    "agente",
+    "español",
+    "resumen y extracción"
+   ],
+   "bueno_para": "pequeño: RAG y herramientas",
+   "fuente": "https://huggingface.co/CohereLabs/c4ai-command-r7b-12-2024",
+   "verificado": true,
+   "estado": "vigente"
+  },
+  {
+   "provider": "cohere",
+   "id": "command-r7b-arabic-02-2025",
+   "nombre": "Command R7B Arabic",
+   "familia": "Command R",
+   "abierto": true,
+   "licencia": "CC-BY-NC 4.0 (pesos abiertos solo para uso no comercial)",
+   "params_b": 7,
+   "activos_b": null,
+   "contexto": 128000,
+   "herramientas": null,
+   "espanol": false,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "árabe e inglés",
+   "fuente": "https://huggingface.co/CohereLabs/c4ai-command-r7b-arabic-02-2025",
+   "verificado": true,
+   "estado": "vigente"
+  },
+  {
+   "provider": "cohere",
+   "id": "c4ai-aya-expanse-32b",
+   "nombre": "Aya Expanse 32B",
+   "familia": "Aya",
+   "abierto": true,
+   "licencia": "CC-BY-NC 4.0 (pesos abiertos solo para uso no comercial)",
+   "params_b": 32,
+   "activos_b": null,
+   "contexto": 128000,
+   "herramientas": null,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "español",
+    "general"
+   ],
+   "bueno_para": "multilingüe (23 idiomas)",
+   "fuente": "https://huggingface.co/CohereLabs/aya-expanse-32b",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "La documentación de Cohere pone 128k de contexto y 4k de salida."
+  },
+  {
+   "provider": "cohere",
+   "id": "c4ai-aya-vision-32b",
+   "nombre": "Aya Vision 32B",
+   "familia": "Aya",
+   "abierto": true,
+   "licencia": "CC-BY-NC 4.0 (pesos abiertos solo para uso no comercial)",
+   "params_b": 32,
+   "activos_b": null,
+   "contexto": 16000,
+   "herramientas": null,
+   "espanol": true,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "visión",
+    "español"
+   ],
+   "bueno_para": "imágenes en 23 idiomas",
+   "fuente": "https://huggingface.co/CohereLabs/aya-vision-32b",
+   "verificado": true,
+   "estado": "vigente"
+  },
+  {
+   "provider": "cohere",
+   "id": "north-mini-code-1-0",
+   "nombre": "North Mini Code",
+   "familia": "North",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 30,
+   "activos_b": 3,
+   "contexto": 256000,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "código",
+    "agente",
+    "rápido"
+   ],
+   "bueno_para": "código agéntico y terminal",
+   "fuente": "https://huggingface.co/CohereLabs/North-Mini-Code-1.0",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "MoE de 30B con 3B activos; solo texto; pensado para ingeniería de software con agentes."
+  },
+  {
+   "provider": "cohere",
+   "id": "north-small-translate-09-2026",
+   "nombre": "North Small Translate",
+   "familia": "North",
+   "abierto": null,
+   "licencia": "(verificar)",
+   "params_b": 218,
+   "activos_b": 25,
+   "contexto": 16000,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "traducción"
+   ],
+   "bueno_para": "traducción (50+ idiomas)",
+   "fuente": "https://docs.cohere.com/docs/models",
+   "verificado": false,
+   "estado": "vigente",
+   "nota": "La tabla de Cohere lista north-small-translate-1-0 (218B MoE, 25B activos, 16k, más de 50 idiomas); este id con fecha 09-2026 puede ser otra versión (verificar)."
+  },
+  {
+   "provider": "cohere",
+   "id": "tiny-aya-global",
+   "nombre": "Tiny Aya Global",
+   "familia": "Aya",
+   "abierto": true,
+   "licencia": "CC-BY-NC 4.0 (pesos abiertos solo para uso no comercial)",
+   "params_b": 3.35,
+   "activos_b": null,
+   "contexto": 8000,
+   "herramientas": false,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "español",
+    "traducción",
+    "resumen y extracción",
+    "rápido"
+   ],
+   "bueno_para": "pequeño multilingüe (70 idiomas)",
+   "fuente": "https://huggingface.co/CohereLabs/tiny-aya-global",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "La ficha no menciona herramientas. Contexto de 8k."
+  },
+  {
+   "provider": "cohere",
+   "id": "tiny-aya-earth",
+   "nombre": "Tiny Aya Earth",
+   "familia": "Aya",
+   "abierto": true,
+   "licencia": "CC-BY-NC 4.0 (pesos abiertos solo para uso no comercial)",
+   "params_b": 3.35,
+   "activos_b": null,
+   "contexto": 8000,
+   "herramientas": false,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "Asia occidental y África",
+   "fuente": "https://docs.cohere.com/docs/models",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "Variante regional de Tiny Aya (70 idiomas, 8k de contexto); la documentación no lista idiomas por variante."
+  },
+  {
+   "provider": "cohere",
+   "id": "tiny-aya-fire",
+   "nombre": "Tiny Aya Fire",
+   "familia": "Aya",
+   "abierto": true,
+   "licencia": "CC-BY-NC 4.0 (pesos abiertos solo para uso no comercial)",
+   "params_b": 3.35,
+   "activos_b": null,
+   "contexto": 8000,
+   "herramientas": false,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "idiomas de Asia del sur",
+   "fuente": "https://docs.cohere.com/docs/models",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "Variante regional de Tiny Aya (70 idiomas, 8k de contexto); la documentación no lista idiomas por variante."
+  },
+  {
+   "provider": "cohere",
+   "id": "tiny-aya-water",
+   "nombre": "Tiny Aya Water",
+   "familia": "Aya",
+   "abierto": true,
+   "licencia": "CC-BY-NC 4.0 (pesos abiertos solo para uso no comercial)",
+   "params_b": 3.35,
+   "activos_b": null,
+   "contexto": 8000,
+   "herramientas": false,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "idiomas de Europa y Asia-Pacífico",
+   "fuente": "https://docs.cohere.com/docs/models",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "Variante regional de Tiny Aya (70 idiomas, 8k de contexto); la documentación no lista idiomas por variante."
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "nombre": "Llama 3.3 70B (fp8 rápido)",
+   "familia": "Llama",
+   "abierto": true,
+   "licencia": "Licencia comunitaria de Meta (Llama)",
+   "params_b": 70,
+   "activos_b": null,
+   "contexto": 24000,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "español",
+    "agente",
+    "general"
+   ],
+   "bueno_para": "chat general y herramientas",
+   "fuente": "https://developers.cloudflare.com/workers-ai/models/llama-3.3-70b-instruct-fp8-fast/",
+   "verificado": true,
+   "estado": "vigente",
+   "neuronas_m": [
+    26668,
+    204805
+   ],
+   "nota": "Cloudflare lo sirve con 24.000 tokens de contexto aunque el modelo base admite 128k."
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/meta/llama-3.1-8b-instruct-fp8",
+   "nombre": "Llama 3.1 8B (fp8)",
+   "familia": "Llama",
+   "abierto": true,
+   "licencia": "Licencia comunitaria de Meta (Llama)",
+   "params_b": 8,
+   "activos_b": null,
+   "contexto": 32000,
+   "herramientas": null,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "rápido",
+    "español",
+    "general"
+   ],
+   "bueno_para": "pequeño y barato en cupo",
+   "fuente": "https://developers.cloudflare.com/workers-ai/models/llama-3.1-8b-instruct-fp8/",
+   "verificado": true,
+   "estado": "vigente",
+   "neuronas_m": [
+    13778,
+    26128
+   ]
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+   "nombre": "Llama 3.1 8B (fp8 rápido)",
+   "familia": "Llama",
+   "abierto": true,
+   "licencia": "Licencia comunitaria de Meta (Llama)",
+   "params_b": 8,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "rápido",
+    "español",
+    "general"
+   ],
+   "bueno_para": "pequeño y barato en cupo",
+   "fuente": "https://developers.cloudflare.com/workers-ai/models/llama-3.1-8b-instruct-fp8/",
+   "verificado": false,
+   "estado": "vigente",
+   "neuronas_m": [
+    4119,
+    34868
+   ],
+   "nota": "Precio tomado de la tabla de Cloudflare; el contexto y las herramientas de esta variante no se verificaron."
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/meta/llama-3.2-3b-instruct",
+   "nombre": "Llama 3.2 3B",
+   "familia": "Llama",
+   "abierto": true,
+   "licencia": "Licencia comunitaria de Meta (Llama)",
+   "params_b": 3.2,
+   "activos_b": null,
+   "contexto": 80000,
+   "herramientas": null,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "rápido",
+    "español",
+    "resumen y extracción"
+   ],
+   "bueno_para": "diminuto: resumen y consultas",
+   "fuente": "https://developers.cloudflare.com/workers-ai/models/llama-3.2-3b-instruct/",
+   "verificado": true,
+   "estado": "vigente",
+   "neuronas_m": [
+    4625,
+    30475
+   ]
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/meta/llama-3.2-1b-instruct",
+   "nombre": "Llama 3.2 1B",
+   "familia": "Llama",
+   "abierto": true,
+   "licencia": "Licencia comunitaria de Meta (Llama)",
+   "params_b": 1.2,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "rápido",
+    "general"
+   ],
+   "bueno_para": "diminuto, tareas simples",
+   "fuente": "https://developers.cloudflare.com/workers-ai/models/llama-3.2-3b-instruct/",
+   "verificado": false,
+   "estado": "vigente",
+   "neuronas_m": [
+    2457,
+    18252
+   ],
+   "nota": "Precio de la tabla de Cloudflare; capacidades no verificadas."
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/meta/llama-3.2-11b-vision-instruct",
+   "nombre": "Llama 3.2 11B Vision",
+   "familia": "Llama",
+   "abierto": true,
+   "licencia": "Licencia comunitaria de Meta (Llama) (restricción para uso multimodal en la UE)",
+   "params_b": 11,
+   "activos_b": null,
+   "contexto": 128000,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "visión"
+   ],
+   "bueno_para": "describir imágenes (inglés)",
+   "fuente": "https://developers.cloudflare.com/workers-ai/models/llama-3.2-11b-vision-instruct/",
+   "verificado": true,
+   "estado": "vigente",
+   "neuronas_m": [
+    4410,
+    61493
+   ],
+   "nota": "Cloudflare exige aceptar la licencia de Meta con una primera petición cuyo texto sea «agree»; sin eso, Plan B puede recibir un error."
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "nombre": "Llama 4 Scout 17B-16E",
+   "familia": "Llama",
+   "abierto": true,
+   "licencia": "Licencia comunitaria Llama 4",
+   "params_b": 109,
+   "activos_b": 17,
+   "contexto": 131000,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "visión",
+    "español",
+    "agente",
+    "general"
+   ],
+   "bueno_para": "multimodal y multilingüe",
+   "fuente": "https://developers.cloudflare.com/workers-ai/models/llama-4-scout-17b-16e-instruct/",
+   "verificado": true,
+   "estado": "vigente",
+   "neuronas_m": [
+    24545,
+    77273
+   ]
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/openai/gpt-oss-120b",
+   "nombre": "GPT-OSS 120B",
+   "familia": "GPT-OSS",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 117,
+   "activos_b": 5.1,
+   "contexto": 128000,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "razonamiento",
+    "agente"
+   ],
+   "bueno_para": "razonamiento y agentes",
+   "fuente": "https://developers.cloudflare.com/workers-ai/models/gpt-oss-120b/",
+   "verificado": true,
+   "estado": "vigente",
+   "neuronas_m": [
+    31818,
+    68182
+   ]
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/openai/gpt-oss-20b",
+   "nombre": "GPT-OSS 20B",
+   "familia": "GPT-OSS",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 21,
+   "activos_b": 3.6,
+   "contexto": 128000,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "razonamiento",
+    "agente",
+    "rápido"
+   ],
+   "bueno_para": "razonamiento ligero, baja latencia",
+   "fuente": "https://developers.cloudflare.com/workers-ai/models/gpt-oss-20b/",
+   "verificado": true,
+   "estado": "vigente",
+   "neuronas_m": [
+    18182,
+    27273
+   ]
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/qwen/qwen3.8-27b",
+   "nombre": "Qwen3.8 27B",
+   "familia": "Qwen",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 27,
+   "activos_b": null,
+   "contexto": 262144,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "agente",
+    "razonamiento",
+    "visión",
+    "código"
+   ],
+   "bueno_para": "agentes con visión",
+   "fuente": "https://developers.cloudflare.com/workers-ai/models/qwen3.8-27b/",
+   "verificado": true,
+   "estado": "vigente",
+   "neuronas_m": [
+    40909,
+    290909
+   ]
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/qwen/qwen3-30b-a3b-fp8",
+   "nombre": "Qwen3 30B-A3B (fp8)",
+   "familia": "Qwen",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 30.5,
+   "activos_b": 3.3,
+   "contexto": 32768,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "razonamiento",
+    "agente",
+    "rápido"
+   ],
+   "bueno_para": "razonamiento barato en cupo",
+   "fuente": "https://developers.cloudflare.com/workers-ai/models/qwen3-30b-a3b-fp8/",
+   "verificado": true,
+   "estado": "vigente",
+   "neuronas_m": [
+    4625,
+    30475
+   ]
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/qwen/qwq-32b",
+   "nombre": "QwQ 32B",
+   "familia": "Qwen",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 32.5,
+   "activos_b": null,
+   "contexto": 24000,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "razonamiento"
+   ],
+   "bueno_para": "razonamiento paso a paso",
+   "fuente": "https://developers.cloudflare.com/workers-ai/models/qwq-32b/",
+   "verificado": true,
+   "estado": "vigente",
+   "neuronas_m": [
+    60000,
+    90909
+   ],
+   "nota": "Cloudflare le da solo 24.000 tokens de contexto; la documentación no confirma llamadas a herramientas."
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/qwen/qwen2.5-coder-32b-instruct",
+   "nombre": "Qwen2.5 Coder 32B",
+   "familia": "Qwen",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 32.5,
+   "activos_b": null,
+   "contexto": 32768,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "código"
+   ],
+   "bueno_para": "generar y arreglar código",
+   "fuente": "https://developers.cloudflare.com/workers-ai/models/qwen2.5-coder-32b-instruct/",
+   "verificado": true,
+   "estado": "vigente",
+   "neuronas_m": [
+    60000,
+    90909
+   ]
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/deepseek-ai/deepseek-r1-distill-qwen-32b",
+   "nombre": "DeepSeek-R1 destilado Qwen 32B",
+   "familia": "DeepSeek",
+   "abierto": true,
+   "licencia": "MIT",
+   "params_b": 32.8,
+   "activos_b": null,
+   "contexto": 80000,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "razonamiento"
+   ],
+   "bueno_para": "razonamiento paso a paso",
+   "fuente": "https://developers.cloudflare.com/workers-ai/models/deepseek-r1-distill-qwen-32b/",
+   "verificado": true,
+   "estado": "vigente",
+   "neuronas_m": [
+    45170,
+    443756
+   ],
+   "nota": "Gasta muchos tokens de salida pensando (precio de salida alto en neuronas). DeepSeek recomienda no usar mensaje de sistema."
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+   "nombre": "Mistral Small 3.1 24B",
+   "familia": "Mistral Small",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 24,
+   "activos_b": null,
+   "contexto": 128000,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "español",
+    "visión",
+    "agente",
+    "general"
+   ],
+   "bueno_para": "general con visión y herramientas",
+   "fuente": "https://developers.cloudflare.com/workers-ai/models/mistral-small-3.1-24b-instruct/",
+   "verificado": true,
+   "estado": "vigente",
+   "neuronas_m": [
+    31876,
+    50488
+   ]
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/google/gemma-4-26b-a4b-it",
+   "nombre": "Gemma 4 26B A4B",
+   "familia": "Gemma",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 25.2,
+   "activos_b": 3.8,
+   "contexto": 256000,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "razonamiento",
+    "agente",
+    "visión",
+    "rápido"
+   ],
+   "bueno_para": "razonamiento barato en cupo",
+   "fuente": "https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/",
+   "verificado": true,
+   "estado": "vigente",
+   "neuronas_m": [
+    9091,
+    27273
+   ]
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/nvidia/nemotron-3-120b-a12b",
+   "nombre": "Nemotron 3 Super 120B-A12B",
+   "familia": "Nemotron",
+   "abierto": true,
+   "licencia": "Licencia Nemotron Open Model de NVIDIA",
+   "params_b": 120,
+   "activos_b": 12,
+   "contexto": 256000,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "razonamiento",
+    "agente",
+    "español"
+   ],
+   "bueno_para": "agentes y razonamiento largo",
+   "fuente": "https://developers.cloudflare.com/workers-ai/models/nemotron-3-120b-a12b/",
+   "verificado": true,
+   "estado": "vigente",
+   "neuronas_m": [
+    45455,
+    136364
+   ]
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/zai-org/glm-4.7-flash",
+   "nombre": "GLM-4.7 Flash",
+   "familia": "GLM",
+   "abierto": true,
+   "licencia": "MIT",
+   "params_b": 30,
+   "activos_b": 3,
+   "contexto": 131072,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "agente",
+    "razonamiento",
+    "rápido"
+   ],
+   "bueno_para": "agentes rápidos y baratos",
+   "fuente": "https://developers.cloudflare.com/workers-ai/models/glm-4.7-flash/",
+   "verificado": true,
+   "estado": "vigente",
+   "neuronas_m": [
+    5500,
+    36400
+   ],
+   "nota": "Cloudflare lo describe como multilingüe (más de 100 idiomas) y afinado para herramientas en varios turnos."
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/ibm-granite/granite-4.0-h-micro",
+   "nombre": "Granite 4.0 H Micro",
+   "familia": "Granite",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 3,
+   "activos_b": 3,
+   "contexto": 131000,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "rápido",
+    "agente",
+    "español"
+   ],
+   "bueno_para": "diminuto: herramientas y RAG",
+   "fuente": "https://developers.cloudflare.com/workers-ai/models/granite-4.0-h-micro/",
+   "verificado": true,
+   "estado": "vigente",
+   "neuronas_m": [
+    1542,
+    10158
+   ]
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/aisingapore/gemma-sea-lion-v4-27b-it",
+   "nombre": "Gemma SEA-LION v4 27B",
+   "familia": "SEA-LION",
+   "abierto": null,
+   "licencia": "(verificar)",
+   "params_b": 27,
+   "activos_b": null,
+   "contexto": 128000,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "idiomas del sudeste asiático",
+   "fuente": "https://developers.cloudflare.com/workers-ai/models/gemma-sea-lion-v4-27b-it/",
+   "verificado": true,
+   "estado": "vigente",
+   "neuronas_m": [
+    31876,
+    50488
+   ]
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/zai-org/glm-5.3",
+   "nombre": "GLM-5.3",
+   "familia": "GLM",
+   "abierto": true,
+   "licencia": "Licencia propia «glm-5.3» (verificar términos)",
+   "params_b": 753,
+   "activos_b": null,
+   "contexto": 1048576,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "código",
+    "agente",
+    "razonamiento",
+    "contexto largo"
+   ],
+   "bueno_para": "código agéntico (de pago)",
+   "fuente": "https://developers.cloudflare.com/workers-ai/models/glm-5.3/",
+   "verificado": true,
+   "estado": "vigente",
+   "neuronas_m": [
+    127273,
+    400000
+   ],
+   "gratis": false,
+   "nota": "Cloudflare exige plan Workers Paid o créditos prepagados de AI Gateway; no entra en las 10.000 neuronas diarias gratis."
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/zai-org/glm-5.3-flash",
+   "nombre": "GLM-5.3 Flash",
+   "familia": "GLM",
+   "abierto": true,
+   "licencia": "MIT",
+   "params_b": 320,
+   "activos_b": 18,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "visión"
+   ],
+   "bueno_para": "multimodal ligero (de pago)",
+   "fuente": "https://developers.cloudflare.com/workers-ai/models/glm-5.3-flash/",
+   "verificado": false,
+   "estado": "vigente",
+   "neuronas_m": [
+    13636,
+    45455
+   ],
+   "gratis": false,
+   "nota": "Cloudflare exige plan Workers Paid o créditos prepagados de AI Gateway; no entra en las 10.000 neuronas diarias gratis."
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/moonshotai/kimi-k2.6",
+   "nombre": "Kimi K2.6",
+   "familia": "Kimi",
+   "abierto": true,
+   "licencia": "MIT modificada",
+   "params_b": 1000,
+   "activos_b": 32,
+   "contexto": 262100,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "código",
+    "agente",
+    "visión",
+    "razonamiento"
+   ],
+   "bueno_para": "agentes de código (de pago)",
+   "fuente": "https://developers.cloudflare.com/workers-ai/models/kimi-k2.6/",
+   "verificado": true,
+   "estado": "vigente",
+   "neuronas_m": [
+    86364,
+    363636
+   ],
+   "gratis": false,
+   "nota": "Cloudflare exige plan Workers Paid o créditos prepagados de AI Gateway; no entra en las 10.000 neuronas diarias gratis."
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/moonshotai/kimi-k2.7-code",
+   "nombre": "Kimi K2.7 Code",
+   "familia": "Kimi",
+   "abierto": null,
+   "licencia": "(verificar)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": 262100,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "código",
+    "agente",
+    "visión"
+   ],
+   "bueno_para": "código agéntico (de pago)",
+   "fuente": "https://developers.cloudflare.com/workers-ai/models/kimi-k2.7-code/",
+   "verificado": false,
+   "estado": "vigente",
+   "neuronas_m": [
+    86364,
+    363636
+   ],
+   "gratis": false,
+   "nota": "Cloudflare exige plan Workers Paid o créditos prepagados de AI Gateway; no entra en las 10.000 neuronas diarias gratis."
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/deepseek-ai/deepseek-v4-pro-0813",
+   "nombre": "DeepSeek V4 Pro",
+   "familia": "DeepSeek",
+   "abierto": null,
+   "licencia": "(verificar)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": 1048576,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "razonamiento",
+    "contexto largo"
+   ],
+   "bueno_para": "flujos agénticos largos (de pago)",
+   "fuente": "https://developers.cloudflare.com/workers-ai/models/deepseek-v4-pro-0813/",
+   "verificado": true,
+   "estado": "vigente",
+   "neuronas_m": [
+    120000,
+    360000
+   ],
+   "gratis": false,
+   "nota": "Cloudflare exige plan Workers Paid o créditos prepagados de AI Gateway; no entra en las 10.000 neuronas diarias gratis."
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/deepseek-ai/deepseek-v4-flash-0731",
+   "nombre": "DeepSeek V4 Flash",
+   "familia": "DeepSeek",
+   "abierto": null,
+   "licencia": "(verificar)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "enfoque agéntico (de pago)",
+   "fuente": "https://developers.cloudflare.com/workers-ai/models/deepseek-v4-flash-0731/",
+   "verificado": false,
+   "estado": "vigente",
+   "neuronas_m": [
+    40000,
+    120000
+   ],
+   "gratis": false,
+   "nota": "Cloudflare exige plan Workers Paid o créditos prepagados de AI Gateway; no entra en las 10.000 neuronas diarias gratis."
+  },
+  {
+   "provider": "openrouter",
+   "id": "apodex/apodex-1.1-mini:free",
+   "nombre": "Apodex 1.1 Mini",
+   "familia": "Apodex",
+   "abierto": false,
+   "licencia": "Propietaria",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": 262144,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "razonamiento",
+    "agente"
+   ],
+   "bueno_para": "investigación y pronóstico largo",
+   "fuente": "https://openrouter.ai/apodex/apodex-1.1-mini:free",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "Modelo cerrado, no de pesos abiertos (lmmarketcap.com y OpenRouter)."
+  },
+  {
+   "provider": "openrouter",
+   "id": "cohere/north-mini-code:free",
+   "nombre": "North Mini Code",
+   "familia": "North",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 30,
+   "activos_b": 3,
+   "contexto": 256000,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "código",
+    "agente",
+    "rápido"
+   ],
+   "bueno_para": "código agéntico y terminal",
+   "fuente": "https://openrouter.ai/cohere/north-mini-code:free",
+   "verificado": true,
+   "estado": "vigente"
+  },
+  {
+   "provider": "openrouter",
+   "id": "dots-studio/dots-3-note-preview:free",
+   "nombre": "dots3-note (preview)",
+   "familia": "dots",
+   "abierto": true,
+   "licencia": "Apache 2.0 (según prensa; verificar en la ficha oficial)",
+   "params_b": 280,
+   "activos_b": 16,
+   "contexto": 512000,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "razonamiento",
+    "código",
+    "agente",
+    "contexto largo"
+   ],
+   "bueno_para": "razonamiento y agentes largos",
+   "fuente": "https://openrouter.ai/dots-studio/dots-3-note-preview:free",
+   "verificado": true,
+   "estado": "por_retirar",
+   "retiro": "2026-12-31",
+   "nota": "OpenRouter avisa que sale el 31-12-2026. Un solo proveedor (AtlasCloud)."
+  },
+  {
+   "provider": "openrouter",
+   "id": "google/gemma-4-26b-a4b-it:free",
+   "nombre": "Gemma 4 26B A4B",
+   "familia": "Gemma",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 25.2,
+   "activos_b": 3.8,
+   "contexto": 262144,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen",
+    "video"
+   ],
+   "etiquetas": [
+    "razonamiento",
+    "agente",
+    "visión",
+    "código",
+    "rápido"
+   ],
+   "bueno_para": "agentes y visión, eficiente",
+   "fuente": "https://openrouter.ai/google/gemma-4-26b-a4b-it:free",
+   "verificado": true,
+   "estado": "vigente"
+  },
+  {
+   "provider": "openrouter",
+   "id": "google/gemma-4-31b-it:free",
+   "nombre": "Gemma 4 31B",
+   "familia": "Gemma",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 30.7,
+   "activos_b": null,
+   "contexto": 262144,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "código",
+    "razonamiento",
+    "agente",
+    "visión"
+   ],
+   "bueno_para": "código y razonamiento",
+   "fuente": "https://openrouter.ai/google/gemma-4-31b-it:free",
+   "verificado": true,
+   "estado": "vigente"
+  },
+  {
+   "provider": "openrouter",
+   "id": "inclusionai/ling-3.0-flash-sante:free",
+   "nombre": "Ling 3.0 Flash Santé",
+   "familia": "Ling",
+   "abierto": false,
+   "licencia": "Propietaria (puntos de control solo por API)",
+   "params_b": 124,
+   "activos_b": 5.1,
+   "contexto": 262144,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "medicina y salud",
+   "fuente": "https://www.llmreference.com/model/ling-3.0-flash-sante",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "Ajuste fino para salud y medicina. No es una herramienta de diagnóstico."
+  },
+  {
+   "provider": "openrouter",
+   "id": "liquid/lfm-2.5-2.6b:free",
+   "nombre": "LFM2.5 2.6B",
+   "familia": "LFM",
+   "abierto": true,
+   "licencia": "Licencia LFM 1.0",
+   "params_b": 2.69,
+   "activos_b": null,
+   "contexto": 65536,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "rápido",
+    "resumen y extracción",
+    "agente"
+   ],
+   "bueno_para": "diminuto: extracción y RAG",
+   "fuente": "https://huggingface.co/LiquidAI/LFM2.5-2.6B",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "Liquid desaconseja usarlo para código agéntico o tareas de conocimiento. En OpenRouter el contexto es 65.536 (el modelo admite 131.072). Los prompts pueden usarse para entrenar."
+  },
+  {
+   "provider": "openrouter",
+   "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "nombre": "Nemotron 3 Nano Omni",
+   "familia": "Nemotron",
+   "abierto": true,
+   "licencia": "Acuerdo Nemotron Open Model de NVIDIA",
+   "params_b": 31,
+   "activos_b": 3,
+   "contexto": 256000,
+   "herramientas": true,
+   "espanol": false,
+   "entrada": [
+    "texto",
+    "imagen",
+    "video",
+    "audio"
+   ],
+   "etiquetas": [
+    "visión",
+    "razonamiento"
+   ],
+   "bueno_para": "percepción multimodal (inglés)",
+   "fuente": "https://build.nvidia.com/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning/modelcard",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "La ficha dice «English only»."
+  },
+  {
+   "provider": "openrouter",
+   "id": "nvidia/nemotron-3-super-120b-a12b:free",
+   "nombre": "Nemotron 3 Super 120B-A12B",
+   "familia": "Nemotron",
+   "abierto": true,
+   "licencia": "Licencia Nemotron Open Model de NVIDIA",
+   "params_b": 120,
+   "activos_b": 12,
+   "contexto": 262144,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "razonamiento",
+    "agente",
+    "código",
+    "español"
+   ],
+   "bueno_para": "agentes y razonamiento largo",
+   "fuente": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "OpenRouter lo sirve con 262.144 de contexto (el modelo llega a 1M)."
+  },
+  {
+   "provider": "openrouter",
+   "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "nombre": "Nemotron 3 Ultra 550B-A55B",
+   "familia": "Nemotron",
+   "abierto": true,
+   "licencia": "OpenMDW 1.1",
+   "params_b": 550,
+   "activos_b": 55,
+   "contexto": 1000000,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "razonamiento",
+    "agente",
+    "código",
+    "español",
+    "contexto largo"
+   ],
+   "bueno_para": "razonamiento y agentes pesados",
+   "fuente": "https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b/modelcard",
+   "verificado": true,
+   "estado": "vigente"
+  },
+  {
+   "provider": "openrouter",
+   "id": "nvidia/nemotron-3.5-lightning:free",
+   "nombre": "Nemotron 3.5 Lightning",
+   "familia": "Nemotron",
+   "abierto": true,
+   "licencia": "OpenMDW 1.1",
+   "params_b": 30,
+   "activos_b": 3,
+   "contexto": 1000000,
+   "herramientas": null,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "rápido",
+    "español",
+    "contexto largo",
+    "general"
+   ],
+   "bueno_para": "rápido, contexto enorme",
+   "fuente": "https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b/modelcard",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "NVIDIA lo describe para cargas agénticas de alto caudal, pero la ficha no confirma llamadas a herramientas."
+  },
+  {
+   "provider": "openrouter",
+   "id": "poolside/laguna-s-2.1:free",
+   "nombre": "Laguna S 2.1",
+   "familia": "Laguna",
+   "abierto": true,
+   "licencia": "OpenMDW 1.1",
+   "params_b": 118,
+   "activos_b": 8,
+   "contexto": 262144,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "código",
+    "agente"
+   ],
+   "bueno_para": "código agéntico",
+   "fuente": "https://huggingface.co/poolside/Laguna-S-2.1",
+   "verificado": true,
+   "estado": "por_retirar",
+   "retiro": "2026-10-31",
+   "nota": "OpenRouter avisa que sale el 31-10-2026. Poolside puede usar tus entradas y salidas para entrenar en el uso gratuito."
+  },
+  {
+   "provider": "openrouter",
+   "id": "poolside/laguna-xs-2.1:free",
+   "nombre": "Laguna XS 2.1",
+   "familia": "Laguna",
+   "abierto": true,
+   "licencia": "OpenMDW 1.1",
+   "params_b": 33,
+   "activos_b": 3,
+   "contexto": 262144,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "código",
+    "agente",
+    "rápido"
+   ],
+   "bueno_para": "código agéntico, liviano",
+   "fuente": "https://huggingface.co/poolside/Laguna-XS-2.1",
+   "verificado": true,
+   "estado": "por_retirar",
+   "retiro": "2026-10-31",
+   "nota": "OpenRouter avisa que sale el 31-10-2026."
+  },
+  {
+   "provider": "openrouter",
+   "id": "thinkingmachines/inkling:free",
+   "nombre": "Inkling",
+   "familia": "Inkling",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 975,
+   "activos_b": 41,
+   "contexto": 1048576,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen",
+    "audio"
+   ],
+   "etiquetas": [
+    "razonamiento",
+    "código",
+    "visión",
+    "contexto largo"
+   ],
+   "bueno_para": "generalista multimodal enorme",
+   "fuente": "https://huggingface.co/thinkingmachines/Inkling",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "La ficha lo orienta a sistemas agénticos y de herramientas pero no documenta el formato de llamadas."
+  },
+  {
+   "provider": "openrouter",
+   "id": "thinkingmachines/inkling-small:free",
+   "nombre": "Inkling Small",
+   "familia": "Inkling",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 276,
+   "activos_b": 12,
+   "contexto": 1048576,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen",
+    "audio"
+   ],
+   "etiquetas": [
+    "razonamiento",
+    "código",
+    "visión",
+    "contexto largo"
+   ],
+   "bueno_para": "generalista multimodal, más liviano",
+   "fuente": "https://huggingface.co/thinkingmachines/Inkling-Small",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "Lanzado el 30-07-2026."
+  },
+  {
+   "provider": "nvidia",
+   "id": "nvidia/nemotron-3-super-120b-a12b",
+   "nombre": "Nemotron 3 Super 120B-A12B",
+   "familia": "Nemotron",
+   "abierto": true,
+   "licencia": "Licencia Nemotron Open Model de NVIDIA",
+   "params_b": 120,
+   "activos_b": 12,
+   "contexto": 1000000,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "razonamiento",
+    "agente",
+    "código",
+    "español",
+    "contexto largo"
+   ],
+   "bueno_para": "agentes y razonamiento largo",
+   "fuente": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "Contexto hasta 1M según la ficha; el endpoint gratuito puede limitarlo (verificar)."
+  },
+  {
+   "provider": "nvidia",
+   "id": "nvidia/nemotron-3-ultra-550b-a55b",
+   "nombre": "Nemotron 3 Ultra 550B-A55B",
+   "familia": "Nemotron",
+   "abierto": true,
+   "licencia": "OpenMDW 1.1",
+   "params_b": 550,
+   "activos_b": 55,
+   "contexto": 1000000,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "razonamiento",
+    "agente",
+    "código",
+    "español",
+    "contexto largo"
+   ],
+   "bueno_para": "razonamiento y agentes pesados",
+   "fuente": "https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b/modelcard",
+   "verificado": true,
+   "estado": "vigente"
+  },
+  {
+   "provider": "nvidia",
+   "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+   "nombre": "Nemotron 3 Nano Omni",
+   "familia": "Nemotron",
+   "abierto": true,
+   "licencia": "Acuerdo Nemotron Open Model de NVIDIA",
+   "params_b": 31,
+   "activos_b": 3,
+   "contexto": 256000,
+   "herramientas": true,
+   "espanol": false,
+   "entrada": [
+    "texto",
+    "imagen",
+    "video",
+    "audio"
+   ],
+   "etiquetas": [
+    "visión",
+    "razonamiento",
+    "agente"
+   ],
+   "bueno_para": "percepción multimodal (inglés)",
+   "fuente": "https://build.nvidia.com/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning/modelcard",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "La ficha dice «English only». Dio 503 «request limit reached» en una prueba propia del 08-10-2026 (ver config.py)."
+  },
+  {
+   "provider": "nvidia",
+   "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "nombre": "Nemotron 3.5 Lightning",
+   "familia": "Nemotron",
+   "abierto": true,
+   "licencia": "OpenMDW 1.1",
+   "params_b": 30,
+   "activos_b": 3,
+   "contexto": 1000000,
+   "herramientas": null,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "rápido",
+    "español",
+    "contexto largo",
+    "general"
+   ],
+   "bueno_para": "rápido, contexto enorme",
+   "fuente": "https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b/modelcard",
+   "verificado": true,
+   "estado": "vigente"
+  },
+  {
+   "provider": "nvidia",
+   "id": "nvidia/nemotron-nano-3-30b-a3b",
+   "nombre": "Nemotron 3 Nano 30B-A3B",
+   "familia": "Nemotron",
+   "abierto": true,
+   "licencia": "Licencia Nemotron Open Model de NVIDIA",
+   "params_b": 30,
+   "activos_b": 3.5,
+   "contexto": 1000000,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "rápido",
+    "razonamiento",
+    "agente",
+    "español",
+    "contexto largo"
+   ],
+   "bueno_para": "razonamiento ligero y agentes",
+   "fuente": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "Razonamiento activable. Español entre los idiomas listados."
+  },
+  {
+   "provider": "nvidia",
+   "id": "nvidia/llama-3.1-nemotron-ultra-253b-v1",
+   "nombre": "Llama 3.1 Nemotron Ultra 253B",
+   "familia": "Nemotron",
+   "abierto": true,
+   "licencia": "NVIDIA Open Model License + Llama 3.1",
+   "params_b": 253,
+   "activos_b": null,
+   "contexto": 128000,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "razonamiento",
+    "agente",
+    "código",
+    "español"
+   ],
+   "bueno_para": "razonamiento y herramientas",
+   "fuente": "https://huggingface.co/nvidia/Llama-3_1-Nemotron-Ultra-253B-v1",
+   "verificado": true,
+   "estado": "legado",
+   "nota": "Razonamiento con interruptor en el mensaje de sistema (detailed thinking on/off). Español soportado aunque no principal."
+  },
+  {
+   "provider": "nvidia",
+   "id": "nvidia/llama-3.1-nemotron-70b-instruct",
+   "nombre": "Llama 3.1 Nemotron 70B",
+   "familia": "Nemotron",
+   "abierto": true,
+   "licencia": "NVIDIA Open Model License + Llama 3.1",
+   "params_b": 70,
+   "activos_b": null,
+   "contexto": 128000,
+   "herramientas": null,
+   "espanol": false,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "respuestas útiles (inglés)",
+   "fuente": "https://huggingface.co/nvidia/Llama-3.1-Nemotron-70B-Instruct-HF",
+   "verificado": true,
+   "estado": "legado",
+   "nota": "Ajustado para ser útil en instrucciones generales; no para matemáticas. Etiqueta de idioma: solo inglés."
+  },
+  {
+   "provider": "nvidia",
+   "id": "nvidia/llama-3.1-nemotron-51b-instruct",
+   "nombre": "Llama 3.1 Nemotron 51B",
+   "familia": "Nemotron",
+   "abierto": true,
+   "licencia": "NVIDIA Open Model License + Llama 3.1",
+   "params_b": 52,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "chat general y código (inglés)",
+   "fuente": "https://huggingface.co/nvidia/Llama-3_1-Nemotron-51B-Instruct",
+   "verificado": true,
+   "estado": "legado"
+  },
+  {
+   "provider": "nvidia",
+   "id": "nvidia/nemotron-4-340b-instruct",
+   "nombre": "Nemotron-4 340B",
+   "familia": "Nemotron",
+   "abierto": true,
+   "licencia": "NVIDIA Open Model License",
+   "params_b": 340,
+   "activos_b": null,
+   "contexto": 4096,
+   "herramientas": null,
+   "espanol": false,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "datos sintéticos (inglés)",
+   "fuente": "https://huggingface.co/nvidia/Nemotron-4-340B-Instruct",
+   "verificado": true,
+   "estado": "legado",
+   "nota": "Contexto de solo 4.096 tokens; diseñado para generar datos sintéticos."
+  },
+  {
+   "provider": "nvidia",
+   "id": "nvidia/llama3-chatqa-1.5-70b",
+   "nombre": "Llama3-ChatQA 1.5 70B",
+   "familia": "ChatQA",
+   "abierto": true,
+   "licencia": "Licencia comunitaria Llama 3",
+   "params_b": 70,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": false,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "resumen y extracción"
+   ],
+   "bueno_para": "preguntas sobre documentos (inglés)",
+   "fuente": "https://huggingface.co/nvidia/Llama3-ChatQA-1.5-70B",
+   "verificado": true,
+   "estado": "legado"
+  },
+  {
+   "provider": "nvidia",
+   "id": "nvidia/mistral-nemo-minitron-8b-8k-instruct",
+   "nombre": "Mistral-NeMo Minitron 8B",
+   "familia": "Minitron",
+   "abierto": true,
+   "licencia": "NVIDIA Open Model License",
+   "params_b": 8,
+   "activos_b": null,
+   "contexto": 8192,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "rápido",
+    "agente"
+   ],
+   "bueno_para": "pequeño: herramientas y RAG",
+   "fuente": "https://huggingface.co/nvidia/Mistral-NeMo-Minitron-8B-Instruct",
+   "verificado": true,
+   "estado": "legado"
+  },
+  {
+   "provider": "nvidia",
+   "id": "nvidia/riva-translate-4b-instruct-v2",
+   "nombre": "Riva Translate 4B v2",
+   "familia": "Riva",
+   "abierto": true,
+   "licencia": "NVIDIA Open Model License",
+   "params_b": 4.2,
+   "activos_b": null,
+   "contexto": 8000,
+   "herramientas": null,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "traducción",
+    "español"
+   ],
+   "bueno_para": "traducción (37 idiomas)",
+   "fuente": "https://build.nvidia.com/nvidia/riva-translate-4b-instruct-v2/modelcard",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "Contexto de 8k; traducción por oración o documento. Incluye español de España y de Latinoamérica."
+  },
+  {
+   "provider": "nvidia",
+   "id": "nvidia/riva-translate-4b-instruct",
+   "nombre": "Riva Translate 4B",
+   "familia": "Riva",
+   "abierto": true,
+   "licencia": "NVIDIA Open Model License",
+   "params_b": 4.2,
+   "activos_b": null,
+   "contexto": 8000,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "traducción"
+   ],
+   "bueno_para": "traducción (sin evaluar)",
+   "fuente": "https://build.nvidia.com/nvidia/riva-translate-4b-instruct-v2/modelcard",
+   "verificado": false,
+   "estado": "vigente",
+   "nota": "La ficha de esta versión no se pudo leer (503); los datos son los de la v2 (verificar)."
+  },
+  {
+   "provider": "nvidia",
+   "id": "openai/gpt-oss-20b",
+   "nombre": "GPT-OSS 20B",
+   "familia": "GPT-OSS",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 21,
+   "activos_b": 3.6,
+   "contexto": 128000,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "razonamiento",
+    "agente",
+    "rápido"
+   ],
+   "bueno_para": "razonamiento ligero, baja latencia",
+   "fuente": "https://build.nvidia.com/openai/gpt-oss-20b/modelcard",
+   "verificado": true,
+   "estado": "vigente"
+  },
+  {
+   "provider": "nvidia",
+   "id": "poolside/laguna-xs-2.1",
+   "nombre": "Laguna XS 2.1",
+   "familia": "Laguna",
+   "abierto": true,
+   "licencia": "OpenMDW 1.1",
+   "params_b": 33,
+   "activos_b": 3,
+   "contexto": 262144,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "código",
+    "agente",
+    "rápido"
+   ],
+   "bueno_para": "código agéntico, liviano",
+   "fuente": "https://huggingface.co/poolside/Laguna-XS-2.1",
+   "verificado": true,
+   "estado": "vigente"
+  },
+  {
+   "provider": "nvidia",
+   "id": "deepseek-ai/deepseek-v4.1-flash",
+   "nombre": "DeepSeek V4.1 Flash",
+   "familia": "DeepSeek",
+   "abierto": true,
+   "licencia": "MIT",
+   "params_b": 552,
+   "activos_b": 16,
+   "contexto": 1000000,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "razonamiento",
+    "agente",
+    "código",
+    "visión",
+    "contexto largo"
+   ],
+   "bueno_para": "agentes con entradas enormes",
+   "fuente": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "8B activos en prefill y 16B en decodificación; esfuerzo de razonamiento regulable."
+  },
+  {
+   "provider": "nvidia",
+   "id": "deepseek-ai/deepseek-coder-6.7b-instruct",
+   "nombre": "DeepSeek Coder 6.7B",
+   "familia": "DeepSeek",
+   "abierto": true,
+   "licencia": "Licencia de modelo DeepSeek (uso comercial permitido)",
+   "params_b": 6.7,
+   "activos_b": null,
+   "contexto": 16000,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "código"
+   ],
+   "bueno_para": "código simple (modelo antiguo)",
+   "fuente": "https://huggingface.co/deepseek-ai/deepseek-coder-6.7b-instruct",
+   "verificado": true,
+   "estado": "legado"
+  },
+  {
+   "provider": "nvidia",
+   "id": "moonshotai/kimi-k2.6",
+   "nombre": "Kimi K2.6",
+   "familia": "Kimi",
+   "abierto": true,
+   "licencia": "MIT modificada",
+   "params_b": 1000,
+   "activos_b": 32,
+   "contexto": 256000,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "código",
+    "agente",
+    "visión",
+    "razonamiento"
+   ],
+   "bueno_para": "agentes de código largos",
+   "fuente": "https://huggingface.co/moonshotai/Kimi-K2.6",
+   "verificado": true,
+   "estado": "vigente"
+  },
+  {
+   "provider": "nvidia",
+   "id": "moonshotai/kimi-k3",
+   "nombre": "Kimi K3",
+   "familia": "Kimi",
+   "abierto": true,
+   "licencia": "Licencia Kimi K3",
+   "params_b": 2800,
+   "activos_b": 104,
+   "contexto": 1048576,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "código",
+    "agente",
+    "visión",
+    "razonamiento",
+    "contexto largo"
+   ],
+   "bueno_para": "código y agentes largos",
+   "fuente": "https://build.nvidia.com/models",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "El catálogo de NVIDIA lo etiqueta con código, herramientas y visión."
+  },
+  {
+   "provider": "nvidia",
+   "id": "z-ai/glm-5.3",
+   "nombre": "GLM-5.3",
+   "familia": "GLM",
+   "abierto": true,
+   "licencia": "Licencia propia «glm-5.3» (verificar términos)",
+   "params_b": 753,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "código",
+    "razonamiento",
+    "agente"
+   ],
+   "bueno_para": "código y razonamiento largo",
+   "fuente": "https://build.nvidia.com/models",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "El catálogo de NVIDIA lo etiqueta con razonamiento y herramientas. Idiomas de la ficha: inglés y chino."
+  },
+  {
+   "provider": "nvidia",
+   "id": "z-ai/glm-5.3-flash",
+   "nombre": "GLM-5.3 Flash",
+   "familia": "GLM",
+   "abierto": true,
+   "licencia": "MIT",
+   "params_b": 320,
+   "activos_b": 18,
+   "contexto": null,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "agente",
+    "razonamiento",
+    "visión"
+   ],
+   "bueno_para": "agentes multimodales ligeros",
+   "fuente": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+   "verificado": true,
+   "estado": "vigente"
+  },
+  {
+   "provider": "nvidia",
+   "id": "google/gemma-4-31b-it",
+   "nombre": "Gemma 4 31B",
+   "familia": "Gemma",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 30.7,
+   "activos_b": null,
+   "contexto": 256000,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "código",
+    "razonamiento",
+    "agente",
+    "visión"
+   ],
+   "bueno_para": "código y razonamiento",
+   "fuente": "https://huggingface.co/google/gemma-4-31B-it",
+   "verificado": true,
+   "estado": "vigente"
+  },
+  {
+   "provider": "nvidia",
+   "id": "google/diffusiongemma-26b-a4b-it",
+   "nombre": "DiffusionGemma 26B-A4B",
+   "familia": "Gemma",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 25.2,
+   "activos_b": 3.8,
+   "contexto": 256000,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "rápido",
+    "general"
+   ],
+   "bueno_para": "texto por difusión en paralelo",
+   "fuente": "https://huggingface.co/google/diffusiongemma-26b-a4b-it",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "Genera bloques de tokens en paralelo (difusión de texto); estilo de respuesta distinto al de un modelo normal."
+  },
+  {
+   "provider": "nvidia",
+   "id": "google/gemma-3-12b-it",
+   "nombre": "Gemma 3 12B",
+   "familia": "Gemma",
+   "abierto": true,
+   "licencia": "Términos de uso de Gemma",
+   "params_b": 12,
+   "activos_b": null,
+   "contexto": 128000,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "texto creativo",
+    "resumen y extracción",
+    "visión"
+   ],
+   "bueno_para": "redacción, resumen e imágenes",
+   "fuente": "https://huggingface.co/google/gemma-3-12b-it",
+   "verificado": true,
+   "estado": "legado",
+   "nota": "140+ idiomas según la ficha; salida máxima de 8.192 tokens."
+  },
+  {
+   "provider": "nvidia",
+   "id": "google/gemma-3-4b-it",
+   "nombre": "Gemma 3 4B",
+   "familia": "Gemma",
+   "abierto": true,
+   "licencia": "Términos de uso de Gemma",
+   "params_b": 4,
+   "activos_b": null,
+   "contexto": 128000,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "rápido",
+    "texto creativo",
+    "resumen y extracción",
+    "visión"
+   ],
+   "bueno_para": "pequeño: redacción y resumen",
+   "fuente": "https://huggingface.co/google/gemma-3-4b-it",
+   "verificado": true,
+   "estado": "legado"
+  },
+  {
+   "provider": "nvidia",
+   "id": "google/gemma-2b",
+   "nombre": "Gemma 2B (base)",
+   "familia": "Gemma",
+   "abierto": true,
+   "licencia": "Términos de uso de Gemma",
+   "params_b": 2.5,
+   "activos_b": null,
+   "contexto": 8192,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [],
+   "bueno_para": "base sin instrucciones",
+   "fuente": "https://huggingface.co/google/gemma-2b",
+   "verificado": true,
+   "estado": "legado",
+   "nota": "Modelo base, no conversa bien."
+  },
+  {
+   "provider": "nvidia",
+   "id": "google/recurrentgemma-2b",
+   "nombre": "RecurrentGemma 2B (base)",
+   "familia": "Gemma",
+   "abierto": true,
+   "licencia": "Términos de uso de Gemma",
+   "params_b": 2.7,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [],
+   "bueno_para": "base sin instrucciones",
+   "fuente": "https://huggingface.co/google/recurrentgemma-2b",
+   "verificado": true,
+   "estado": "legado",
+   "nota": "Modelo base, no conversa bien."
+  },
+  {
+   "provider": "nvidia",
+   "id": "google/codegemma-7b",
+   "nombre": "CodeGemma 7B",
+   "familia": "Gemma",
+   "abierto": true,
+   "licencia": "Términos de uso de Gemma",
+   "params_b": 7,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "código"
+   ],
+   "bueno_para": "código (modelo antiguo)",
+   "fuente": "https://huggingface.co/google/codegemma-7b-it",
+   "verificado": false,
+   "estado": "legado",
+   "nota": "La ficha de la variante «it» sirve código y conversación sobre código, no relleno; no se confirmó cuál variante sirve NVIDIA (verificar)."
+  },
+  {
+   "provider": "nvidia",
+   "id": "google/codegemma-1.1-7b",
+   "nombre": "CodeGemma 1.1 7B",
+   "familia": "Gemma",
+   "abierto": true,
+   "licencia": "Términos de uso de Gemma",
+   "params_b": 7,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "código"
+   ],
+   "bueno_para": "código (modelo antiguo)",
+   "fuente": "https://huggingface.co/google/codegemma-7b-it",
+   "verificado": false,
+   "estado": "legado",
+   "nota": "La ficha de la variante «it» sirve código y conversación sobre código, no relleno; no se confirmó cuál variante sirve NVIDIA (verificar)."
+  },
+  {
+   "provider": "nvidia",
+   "id": "meta/muse-glimmer-30b",
+   "nombre": "Muse Glimmer 30B",
+   "familia": "Muse",
+   "abierto": true,
+   "licencia": "Apache 2.0 (según prensa; verificar en la ficha oficial)",
+   "params_b": 30,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "agente",
+    "visión",
+    "razonamiento",
+    "código"
+   ],
+   "bueno_para": "agentes locales con visión",
+   "fuente": "https://build.nvidia.com/models",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "NVIDIA lo describe como razonador multimodal con llamadas a herramientas y razonamiento separado."
+  },
+  {
+   "provider": "nvidia",
+   "id": "meta/llama-3.2-90b-vision-instruct",
+   "nombre": "Llama 3.2 90B Vision",
+   "familia": "Llama",
+   "abierto": true,
+   "licencia": "Licencia comunitaria Llama 3.2 (restricción multimodal en la UE)",
+   "params_b": 90,
+   "activos_b": null,
+   "contexto": 128000,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "visión"
+   ],
+   "bueno_para": "imágenes (inglés)",
+   "fuente": "https://huggingface.co/meta-llama/Llama-3.2-90B-Vision-Instruct",
+   "verificado": true,
+   "estado": "legado",
+   "nota": "Con imagen, solo inglés; en solo texto, español soportado."
+  },
+  {
+   "provider": "nvidia",
+   "id": "meta/llama-3.2-11b-vision-instruct",
+   "nombre": "Llama 3.2 11B Vision",
+   "familia": "Llama",
+   "abierto": true,
+   "licencia": "Licencia comunitaria Llama 3.2 (restricción multimodal en la UE)",
+   "params_b": 11,
+   "activos_b": null,
+   "contexto": 128000,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "visión"
+   ],
+   "bueno_para": "imágenes (inglés)",
+   "fuente": "https://huggingface.co/meta-llama/Llama-3.2-90B-Vision-Instruct",
+   "verificado": false,
+   "estado": "legado",
+   "nota": "Datos de la ficha de la versión de 90B (misma familia)."
+  },
+  {
+   "provider": "nvidia",
+   "id": "meta/codellama-70b",
+   "nombre": "Code Llama 70B",
+   "familia": "Code Llama",
+   "abierto": true,
+   "licencia": "Licencia Llama 2",
+   "params_b": 69,
+   "activos_b": null,
+   "contexto": 16000,
+   "herramientas": null,
+   "espanol": false,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "código"
+   ],
+   "bueno_para": "código simple (modelo antiguo)",
+   "fuente": "https://huggingface.co/meta-llama/CodeLlama-70b-Instruct-hf",
+   "verificado": false,
+   "estado": "legado",
+   "nota": "No se confirmó si NVIDIA sirve la variante Instruct o la base."
+  },
+  {
+   "provider": "nvidia",
+   "id": "meta/llama2-70b",
+   "nombre": "Llama 2 70B",
+   "familia": "Llama",
+   "abierto": true,
+   "licencia": "Licencia Llama 2 (verificar)",
+   "params_b": 70,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "general (sin evaluar)",
+   "fuente": "https://build.nvidia.com/models",
+   "verificado": false,
+   "estado": "legado",
+   "nota": "Modelo de 2023."
+  },
+  {
+   "provider": "nvidia",
+   "id": "mistralai/mistral-large",
+   "nombre": "Mistral Large (original)",
+   "familia": "Mistral Large",
+   "abierto": null,
+   "licencia": "(verificar)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "general (sin evaluar)",
+   "fuente": "https://build.nvidia.com/models",
+   "verificado": false,
+   "estado": "legado",
+   "nota": "No se verificó qué versión sirve NVIDIA bajo este id."
+  },
+  {
+   "provider": "nvidia",
+   "id": "mistralai/mistral-large-2-instruct",
+   "nombre": "Mistral Large 2",
+   "familia": "Mistral Large",
+   "abierto": true,
+   "licencia": "Mistral Research License (solo investigación, no comercial)",
+   "params_b": 123,
+   "activos_b": null,
+   "contexto": 128000,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "español",
+    "agente",
+    "código",
+    "general"
+   ],
+   "bueno_para": "general y herramientas",
+   "fuente": "https://huggingface.co/mistralai/Mistral-Large-Instruct-2407",
+   "verificado": true,
+   "estado": "legado"
+  },
+  {
+   "provider": "nvidia",
+   "id": "mistralai/mixtral-8x22b-v0.1",
+   "nombre": "Mixtral 8x22B (base)",
+   "familia": "Mixtral",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 141,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [],
+   "bueno_para": "base sin instrucciones",
+   "fuente": "https://huggingface.co/mistralai/Mixtral-8x22B-v0.1",
+   "verificado": true,
+   "estado": "legado",
+   "nota": "Modelo base preentrenado."
+  },
+  {
+   "provider": "nvidia",
+   "id": "mistralai/mistral-7b-instruct-v0.3",
+   "nombre": "Mistral 7B Instruct v0.3",
+   "familia": "Mistral 7B",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 7,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": true,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "rápido",
+    "agente"
+   ],
+   "bueno_para": "pequeño con herramientas",
+   "fuente": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3",
+   "verificado": true,
+   "estado": "legado"
+  },
+  {
+   "provider": "nvidia",
+   "id": "mistralai/codestral-22b-instruct-v0.1",
+   "nombre": "Codestral 22B v0.1",
+   "familia": "Codestral",
+   "abierto": true,
+   "licencia": "Mistral Non-Production License (MNPL-0.1)",
+   "params_b": 22,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "código"
+   ],
+   "bueno_para": "código en 80+ lenguajes",
+   "fuente": "https://huggingface.co/mistralai/Codestral-22B-v0.1",
+   "verificado": true,
+   "estado": "legado"
+  },
+  {
+   "provider": "nvidia",
+   "id": "nv-mistralai/mistral-nemo-12b-instruct",
+   "nombre": "Mistral NeMo 12B",
+   "familia": "Mistral NeMo",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 12,
+   "activos_b": null,
+   "contexto": 128000,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "español",
+    "agente",
+    "rápido",
+    "general"
+   ],
+   "bueno_para": "pequeño multilingüe",
+   "fuente": "https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407",
+   "verificado": false,
+   "estado": "legado",
+   "nota": "Datos de la ficha de mistralai/Mistral-Nemo-Instruct-2407; NVIDIA sirve su propia variante."
+  },
+  {
+   "provider": "nvidia",
+   "id": "microsoft/phi-3.5-moe-instruct",
+   "nombre": "Phi-3.5 MoE",
+   "familia": "Phi",
+   "abierto": true,
+   "licencia": "MIT",
+   "params_b": 42,
+   "activos_b": 6.6,
+   "contexto": 128000,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "razonamiento",
+    "código",
+    "rápido"
+   ],
+   "bueno_para": "razonamiento en poco cómputo",
+   "fuente": "https://huggingface.co/microsoft/Phi-3.5-MoE-instruct",
+   "verificado": true,
+   "estado": "legado"
+  },
+  {
+   "provider": "nvidia",
+   "id": "microsoft/phi-3-vision-128k-instruct",
+   "nombre": "Phi-3 Vision",
+   "familia": "Phi",
+   "abierto": true,
+   "licencia": "MIT",
+   "params_b": 4.2,
+   "activos_b": null,
+   "contexto": 128000,
+   "herramientas": null,
+   "espanol": false,
+   "entrada": [
+    "texto",
+    "imagen"
+   ],
+   "etiquetas": [
+    "visión",
+    "rápido"
+   ],
+   "bueno_para": "imágenes, OCR y gráficos",
+   "fuente": "https://huggingface.co/microsoft/Phi-3-vision-128k-instruct",
+   "verificado": true,
+   "estado": "legado",
+   "nota": "Entrenado sobre todo en inglés."
+  },
+  {
+   "provider": "nvidia",
+   "id": "ibm/granite-3.0-8b-instruct",
+   "nombre": "Granite 3.0 8B",
+   "familia": "Granite",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 8.1,
+   "activos_b": null,
+   "contexto": 4096,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "rápido",
+    "agente",
+    "español"
+   ],
+   "bueno_para": "pequeño con herramientas",
+   "fuente": "https://huggingface.co/ibm-granite/granite-3.0-8b-instruct",
+   "verificado": true,
+   "estado": "legado"
+  },
+  {
+   "provider": "nvidia",
+   "id": "ibm/granite-3.0-3b-a800m-instruct",
+   "nombre": "Granite 3.0 3B-A800M",
+   "familia": "Granite",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 3.3,
+   "activos_b": 0.8,
+   "contexto": 4096,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "rápido",
+    "agente",
+    "español"
+   ],
+   "bueno_para": "diminuto con herramientas",
+   "fuente": "https://huggingface.co/ibm-granite/granite-3.0-3b-a800m-instruct",
+   "verificado": true,
+   "estado": "legado"
+  },
+  {
+   "provider": "nvidia",
+   "id": "ibm/granite-34b-code-instruct",
+   "nombre": "Granite 34B Code",
+   "familia": "Granite",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 34,
+   "activos_b": null,
+   "contexto": 8000,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "código"
+   ],
+   "bueno_para": "código (modelo antiguo)",
+   "fuente": "https://huggingface.co/ibm-granite/granite-34b-code-instruct-8k",
+   "verificado": true,
+   "estado": "legado",
+   "nota": "La ficha lo ofrece solo con fines históricos y científicos."
+  },
+  {
+   "provider": "nvidia",
+   "id": "ibm/granite-8b-code-instruct",
+   "nombre": "Granite 8B Code",
+   "familia": "Granite",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 8,
+   "activos_b": null,
+   "contexto": 4000,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "código"
+   ],
+   "bueno_para": "código (modelo antiguo)",
+   "fuente": "https://huggingface.co/ibm-granite/granite-8b-code-instruct-4k",
+   "verificado": true,
+   "estado": "legado",
+   "nota": "La ficha lo ofrece solo con fines históricos y científicos."
+  },
+  {
+   "provider": "nvidia",
+   "id": "writer/palmyra-creative-122b",
+   "nombre": "Palmyra Creative 122B",
+   "familia": "Palmyra",
+   "abierto": true,
+   "licencia": "Licencia Writer Open Model",
+   "params_b": 122,
+   "activos_b": null,
+   "contexto": 131072,
+   "herramientas": null,
+   "espanol": false,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "texto creativo"
+   ],
+   "bueno_para": "escritura creativa (inglés)",
+   "fuente": "https://build.nvidia.com/writer/palmyra-creative-122b.md",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "La ficha de NVIDIA lista solo inglés."
+  },
+  {
+   "provider": "nvidia",
+   "id": "writer/palmyra-fin-70b-32k",
+   "nombre": "Palmyra Fin 70B",
+   "familia": "Palmyra",
+   "abierto": true,
+   "licencia": "Licencia Writer Open Model",
+   "params_b": 72,
+   "activos_b": null,
+   "contexto": 131072,
+   "herramientas": null,
+   "espanol": false,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "finanzas (inglés)",
+   "fuente": "https://huggingface.co/Writer/Palmyra-Fin-70B-32K",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "El nombre dice 32k pero la ficha da 131.072 de contexto."
+  },
+  {
+   "provider": "nvidia",
+   "id": "writer/palmyra-med-70b",
+   "nombre": "Palmyra Med 70B",
+   "familia": "Palmyra",
+   "abierto": true,
+   "licencia": "Licencia Writer Open Model (solo investigación y no comercial)",
+   "params_b": 71,
+   "activos_b": null,
+   "contexto": 32768,
+   "herramientas": null,
+   "espanol": false,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "medicina (inglés)",
+   "fuente": "https://huggingface.co/Writer/Palmyra-Med-70B-32k",
+   "verificado": false,
+   "estado": "vigente",
+   "nota": "Datos de la ficha de la variante 32k. No es una herramienta de diagnóstico."
+  },
+  {
+   "provider": "nvidia",
+   "id": "writer/palmyra-med-70b-32k",
+   "nombre": "Palmyra Med 70B 32k",
+   "familia": "Palmyra",
+   "abierto": true,
+   "licencia": "Licencia Writer Open Model (solo investigación y no comercial)",
+   "params_b": 71,
+   "activos_b": null,
+   "contexto": 32768,
+   "herramientas": null,
+   "espanol": false,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "medicina (inglés)",
+   "fuente": "https://huggingface.co/Writer/Palmyra-Med-70B-32k",
+   "verificado": true,
+   "estado": "vigente",
+   "nota": "No es una herramienta de diagnóstico."
+  },
+  {
+   "provider": "nvidia",
+   "id": "bigcode/starcoder2-15b",
+   "nombre": "StarCoder2 15B (base)",
+   "familia": "StarCoder",
+   "abierto": true,
+   "licencia": "BigCode OpenRAIL-M v1",
+   "params_b": 15,
+   "activos_b": null,
+   "contexto": 16384,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "código"
+   ],
+   "bueno_para": "completar código (no chatea)",
+   "fuente": "https://huggingface.co/bigcode/starcoder2-15b",
+   "verificado": true,
+   "estado": "legado",
+   "nota": "La ficha dice que no es un modelo de instrucciones: no responde bien a órdenes."
+  },
+  {
+   "provider": "nvidia",
+   "id": "databricks/dbrx-instruct",
+   "nombre": "DBRX Instruct",
+   "familia": "DBRX",
+   "abierto": true,
+   "licencia": "Licencia abierta de Databricks (verificar)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "general (sin evaluar)",
+   "fuente": "https://build.nvidia.com/models",
+   "verificado": false,
+   "estado": "legado",
+   "nota": "Modelo de 2024; no se pudo leer su ficha oficial (401)."
+  },
+  {
+   "provider": "nvidia",
+   "id": "01-ai/yi-large",
+   "nombre": "Yi-Large",
+   "familia": "Yi",
+   "abierto": null,
+   "licencia": "(verificar si los pesos son abiertos)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "general (sin evaluar)",
+   "fuente": "https://build.nvidia.com/models",
+   "verificado": false,
+   "estado": "legado"
+  },
+  {
+   "provider": "nvidia",
+   "id": "ai21labs/jamba-1.5-large-instruct",
+   "nombre": "Jamba 1.5 Large",
+   "familia": "Jamba",
+   "abierto": true,
+   "licencia": "Jamba Open Model License",
+   "params_b": 398,
+   "activos_b": 94,
+   "contexto": 256000,
+   "herramientas": true,
+   "espanol": true,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "agente",
+    "español",
+    "resumen y extracción"
+   ],
+   "bueno_para": "documentos largos y herramientas",
+   "fuente": "https://huggingface.co/ai21labs/AI21-Jamba-1.5-Large",
+   "verificado": true,
+   "estado": "legado",
+   "nota": "La ficha avisa que esta versión se descontinuará."
+  },
+  {
+   "provider": "nvidia",
+   "id": "aisingapore/sea-lion-7b-instruct",
+   "nombre": "SEA-LION 7B",
+   "familia": "SEA-LION",
+   "abierto": true,
+   "licencia": "MIT",
+   "params_b": 7,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": false,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "idiomas del sudeste asiático",
+   "fuente": "https://huggingface.co/aisingapore/sea-lion-7b-instruct",
+   "verificado": true,
+   "estado": "legado",
+   "nota": "Sin optimizar para diálogo de varios turnos."
+  },
+  {
+   "provider": "nvidia",
+   "id": "zyphra/zamba2-7b-instruct",
+   "nombre": "Zamba2 7B Instruct",
+   "familia": "Zamba",
+   "abierto": true,
+   "licencia": "Apache 2.0",
+   "params_b": 7,
+   "activos_b": null,
+   "contexto": 16000,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "generalista pequeño",
+   "fuente": "https://huggingface.co/Zyphra/Zamba2-7B-Instruct",
+   "verificado": true,
+   "estado": "legado"
+  },
+  {
+   "provider": "omniroute",
+   "id": "auto",
+   "nombre": "Auto (OmniRoute)",
+   "familia": "OmniRoute",
+   "abierto": null,
+   "licencia": "MIT (la pasarela; cada modelo tiene la suya)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general",
+    "rápido"
+   ],
+   "bueno_para": "elige solo el mejor disponible",
+   "fuente": "https://github.com/diegosouzapw/OmniRoute",
+   "verificado": false,
+   "estado": "vigente",
+   "nota": "Alias de combo automático de OmniRoute: prueba proveedores gratuitos y cambia si uno falla. Según el README funciona sin clave en una instalación nueva; modelo final no controlado."
+  },
+  {
+   "provider": "omniroute",
+   "id": "auto/coding",
+   "nombre": "Auto código (OmniRoute)",
+   "familia": "OmniRoute",
+   "abierto": null,
+   "licencia": "MIT (la pasarela; cada modelo tiene la suya)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "código"
+   ],
+   "bueno_para": "programar con modelos fuertes",
+   "fuente": "https://github.com/diegosouzapw/OmniRoute",
+   "verificado": false,
+   "estado": "vigente",
+   "nota": "Alias de combo automático de OmniRoute orientado a código. Sin medir en este equipo."
+  },
+  {
+   "provider": "omniroute",
+   "id": "auto/fast",
+   "nombre": "Auto rápido (OmniRoute)",
+   "familia": "OmniRoute",
+   "abierto": null,
+   "licencia": "MIT (la pasarela; cada modelo tiene la suya)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "rápido"
+   ],
+   "bueno_para": "respuestas cortas y veloces",
+   "fuente": "https://github.com/diegosouzapw/OmniRoute",
+   "verificado": false,
+   "estado": "vigente",
+   "nota": "Alias de combo automático de OmniRoute orientado a baja latencia. Sin medir en este equipo."
+  },
+  {
+   "provider": "omniroute",
+   "id": "auto/smart",
+   "nombre": "Auto inteligente (OmniRoute)",
+   "familia": "OmniRoute",
+   "abierto": null,
+   "licencia": "MIT (la pasarela; cada modelo tiene la suya)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "razonamiento"
+   ],
+   "bueno_para": "preguntas difíciles y razonamiento",
+   "fuente": "https://github.com/diegosouzapw/OmniRoute",
+   "verificado": false,
+   "estado": "vigente",
+   "nota": "Alias de combo automático de OmniRoute orientado a calidad. Sin medir en este equipo."
+  },
+  {
+   "provider": "omniroute",
+   "id": "auto/cheap",
+   "nombre": "Auto barato (OmniRoute)",
+   "familia": "OmniRoute",
+   "abierto": null,
+   "licencia": "MIT (la pasarela; cada modelo tiene la suya)",
+   "params_b": null,
+   "activos_b": null,
+   "contexto": null,
+   "herramientas": null,
+   "espanol": null,
+   "entrada": [
+    "texto"
+   ],
+   "etiquetas": [
+    "general"
+   ],
+   "bueno_para": "uso masivo, lo más barato",
+   "fuente": "https://github.com/diegosouzapw/OmniRoute",
+   "verificado": false,
+   "estado": "vigente",
+   "nota": "Alias de combo automático de OmniRoute orientado a costo. Sin medir en este equipo."
+  }
+ ],
+ "excluidos": [
+  {
+   "provider": "gemini",
+   "id": "antigravity-preview-05-2026",
+   "motivo": "agente gestionado de Google, no es chat"
+  },
+  {
+   "provider": "gemini",
+   "id": "antigravity-preview-09-2026",
+   "motivo": "agente gestionado de Google, no es chat"
+  },
+  {
+   "provider": "gemini",
+   "id": "antigravity-preview-latest",
+   "motivo": "agente gestionado de Google, no es chat"
+  },
+  {
+   "provider": "gemini",
+   "id": "aqa",
+   "motivo": "respuesta atribuida, no es chat"
+  },
+  {
+   "provider": "gemini",
+   "id": "deep-research-max-preview-04-2026",
+   "motivo": "agente de investigación, no es chat"
+  },
+  {
+   "provider": "gemini",
+   "id": "deep-research-preview-04-2026",
+   "motivo": "agente de investigación, no es chat"
+  },
+  {
+   "provider": "gemini",
+   "id": "deep-research-pro-preview-12-2025",
+   "motivo": "agente de investigación, no es chat"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-2.5-computer-use-preview-10-2025",
+   "motivo": "uso de computador; la documentación lo marca apagado"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-2.5-flash-image",
+   "motivo": "imagen"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-2.5-flash-native-audio-latest",
+   "motivo": "audio"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-2.5-flash-native-audio-preview-09-2025",
+   "motivo": "audio"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-2.5-flash-native-audio-preview-12-2025",
+   "motivo": "audio"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-3-pro-image",
+   "motivo": "imagen"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-3-pro-image-preview",
+   "motivo": "imagen"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-3.1-flash-image",
+   "motivo": "imagen"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-3.1-flash-image-preview",
+   "motivo": "imagen"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-3.1-flash-lite-image",
+   "motivo": "imagen"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-3.1-flash-lite-preview",
+   "motivo": "la documentación lo marca apagado; usa gemini-3.1-flash-lite"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-3.1-flash-live-preview",
+   "motivo": "audio en vivo"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-3.5-live-translate-preview",
+   "motivo": "traducción de voz en vivo"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-3.8-live",
+   "motivo": "audio en vivo"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-3.8-live-extended-thinking",
+   "motivo": "audio en vivo"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-nano-banana-2.1",
+   "motivo": "imagen"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-omni-1.1-flash",
+   "motivo": "optimizado para generación de video según Google Cloud"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-omni-flash-preview",
+   "motivo": "familia Omni, orientada a video"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-robotics-er-2-preview",
+   "motivo": "robótica"
+  },
+  {
+   "provider": "gemini",
+   "id": "gemini-robotics-er-2-streaming-preview",
+   "motivo": "robótica"
+  },
+  {
+   "provider": "gemini",
+   "id": "lyria-3-clip-preview",
+   "motivo": "música"
+  },
+  {
+   "provider": "gemini",
+   "id": "lyria-3-pro-preview",
+   "motivo": "música"
+  },
+  {
+   "provider": "gemini",
+   "id": "lyria-3.5",
+   "motivo": "música"
+  },
+  {
+   "provider": "gemini",
+   "id": "lyria-realtime-exp",
+   "motivo": "música"
+  },
+  {
+   "provider": "gemini",
+   "id": "nano-banana-pro-preview",
+   "motivo": "imagen"
+  },
+  {
+   "provider": "mistral",
+   "id": "mistral-code-fim-latest",
+   "motivo": "endpoint FIM de relleno de código, no chat"
+  },
+  {
+   "provider": "mistral",
+   "id": "voxtral-mini-2602",
+   "motivo": "audio"
+  },
+  {
+   "provider": "mistral",
+   "id": "voxtral-mini-latest",
+   "motivo": "audio"
+  },
+  {
+   "provider": "mistral",
+   "id": "voxtral-mini-realtime-2602",
+   "motivo": "audio"
+  },
+  {
+   "provider": "mistral",
+   "id": "voxtral-mini-realtime-latest",
+   "motivo": "audio"
+  },
+  {
+   "provider": "mistral",
+   "id": "voxtral-small-2507",
+   "motivo": "audio"
+  },
+  {
+   "provider": "mistral",
+   "id": "voxtral-small-latest",
+   "motivo": "audio"
+  },
+  {
+   "provider": "cohere",
+   "id": "parse-v5.0",
+   "motivo": "análisis de documentos, no chat"
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/google/gemma-3-12b-it",
+   "motivo": "Cloudflare lo marca deprecado desde el 30-05-2026"
+  },
+  {
+   "provider": "cloudflare",
+   "id": "@cf/meta/llama-guard-3-8b",
+   "motivo": "clasificador de seguridad"
+  },
+  {
+   "provider": "openrouter",
+   "id": "nvidia/nemotron-3.5-content-safety:free",
+   "motivo": "clasificador de seguridad"
+  },
+  {
+   "provider": "nvidia",
+   "id": "adept/fuyu-8b",
+   "motivo": "modelo visión-lenguaje antiguo de investigación"
+  },
+  {
+   "provider": "nvidia",
+   "id": "google/deplot",
+   "motivo": "gráfico a tabla, no chat"
+  },
+  {
+   "provider": "nvidia",
+   "id": "microsoft/kosmos-2",
+   "motivo": "grounding visual, no chat"
+  },
+  {
+   "provider": "nvidia",
+   "id": "nvidia/ai-synthetic-video-detector",
+   "motivo": "detección de video"
+  },
+  {
+   "provider": "nvidia",
+   "id": "nvidia/cosmos-reason2-8b",
+   "motivo": "razonamiento físico para robótica"
+  },
+  {
+   "provider": "nvidia",
+   "id": "nvidia/ising-calibration-1.5-31b",
+   "motivo": "gráficos de calibración cuántica"
+  },
+  {
+   "provider": "nvidia",
+   "id": "nvidia/nemotron-3.5-content-safety",
+   "motivo": "clasificador de seguridad"
+  },
+  {
+   "provider": "nvidia",
+   "id": "nvidia/nemotron-4-340b-reward",
+   "motivo": "modelo de recompensa"
+  },
+  {
+   "provider": "nvidia",
+   "id": "nvidia/nemotron-parse",
+   "motivo": "análisis de documentos"
+  },
+  {
+   "provider": "nvidia",
+   "id": "nvidia/nemotron-parse-2.0",
+   "motivo": "análisis de documentos"
+  },
+  {
+   "provider": "nvidia",
+   "id": "nvidia/neva-22b",
+   "motivo": "modelo visión-lenguaje antiguo de investigación"
+  },
+  {
+   "provider": "nvidia",
+   "id": "nvidia/nvclip",
+   "motivo": "embeddings de imagen"
+  },
+  {
+   "provider": "nvidia",
+   "id": "nvidia/vila",
+   "motivo": "modelo visión-lenguaje antiguo de investigación"
+  },
+  {
+   "provider": "nvidia",
+   "id": "meta/llama-3.3-70b-instruct",
+   "motivo": "retirado desde 2026-08-26 (410), visto por Tomás"
+  },
+  {
+   "provider": "nvidia",
+   "id": "meta/llama-3.1-8b-instruct",
+   "motivo": "retirado desde 2026-08-26 (410), visto por Tomás"
+  },
+  {
+   "provider": "groq",
+   "id": "canopylabs/orpheus-arabic-saudi",
+   "motivo": "voz (TTS)"
+  },
+  {
+   "provider": "groq",
+   "id": "canopylabs/orpheus-v1-english",
+   "motivo": "voz (TTS)"
+  }
+ ]
+}

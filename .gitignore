@@ -1,0 +1,39 @@
+# Entorno y caches de Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Datos del usuario: nunca se suben
+.env
+.env.*
+!.env.example
+.planb/
+*.log
+
+# Capturas y trazas de las pruebas del frontend
+tests/capturas/
+test-results/
+playwright-report/
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Carpeta temporal de pytest cuando /tmp no está disponible
+pytest-of-*/
+
+# Datos de uso y secretos (viven en ~/.planb, por si alguien los copia al repo)
+*.db
+*.sqlite*
+secretos/
+auditoria.jsonl
+token
