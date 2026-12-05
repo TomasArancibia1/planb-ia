@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plan B</title>
+<meta name="description" content="Tu respaldo local para seguir trabajando con IAs gratuitas y abiertas cuando se acaban los tokens de Claude.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121518" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/iconos/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/iconos/icono-192.png">
+<link rel="stylesheet" href="/app.css">
+<script src="/js/tema.js"></script>
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<a class="saltar" href="#vista">Saltar al contenido</a>
+
+<div id="carga" class="carga" role="status">Abriendo Plan B…</div>
+
+<div id="app" class="app" hidden>
+  <aside id="lateral" class="lateral" aria-label="Proyectos y chats">
+    <div class="lateral-cabeza">
+      <span class="marca">Plan B</span>
+      <button id="cerrar-lateral" class="btn-icono solo-estrecho" type="button" aria-label="Cerrar la barra lateral"></button>
+    </div>
+    <div class="lateral-acciones">
+      <button id="nuevo-chat" class="btn btn-primario" type="button"></button>
+      <button id="abrir-buscar" class="busqueda-falsa" type="button" aria-keyshortcuts="Control+K"></button>
+    </div>
+    <nav id="proyectos" class="proyectos" aria-label="Proyectos y chats"></nav>
+    <div class="lateral-pie">
+      <button id="ir-conectores" class="btn-plano" type="button"></button>
+      <button id="ir-ajustes" class="btn-plano" type="button"></button>
+      <button id="resumen-salud" class="btn-plano resumen-salud" type="button"></button>
+    </div>
+  </aside>
+  <div id="velo" class="velo" hidden></div>
+  <main id="principal" class="principal" tabindex="-1">
+    <div id="vista" class="vista"></div>
+  </main>
+</div>
+
+<section id="pantalla" class="pantalla" hidden aria-live="polite"></section>
+
+<dialog id="dlg-buscar" class="dlg dlg-buscar" aria-label="Buscar en proyectos y chats"></dialog>
+<dialog id="dlg-aprob" class="dlg aprob" aria-modal="true"></dialog>
+<dialog id="dlg-adjuntar" class="dlg dlg-adjuntar" aria-label="Adjuntar archivos del proyecto"></dialog>
+<dialog id="dlg-confirmar" class="dlg dlg-confirmar" aria-modal="true"></dialog>
+
+<div id="anuncios" class="solo-lectores" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="avisos" class="avisos"></div>
+
+<noscript><p class="carga">Plan B necesita JavaScript activado en el navegador.</p></noscript>
+</body>
+</html>
