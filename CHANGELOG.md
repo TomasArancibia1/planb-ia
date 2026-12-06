@@ -8,7 +8,8 @@ All notable changes to Plan B are documented here. The format follows [Keep a Ch
 - The installer now downloads the pinned `uv` 0.13.9 release zip from GitHub and verifies its SHA256 before extracting it (no remote script is executed), instead of piping the moving latest script to `iex`; and the README says how to install `uv` yourself with `winget`.
 
 ### Docs
-- README (EN/ES) states plainly that the Windows CI job is experimental and still reports known failures.
+- README (EN/ES) states plainly that the Windows CI job is experimental (green on its latest run, installer not tried on a real Windows machine).
+- Fix: the project lock file is now released with retries on Windows, so a process reading it no longer leaves it orphaned.
 
 ## [0.1.2] - 2026-12-06
 

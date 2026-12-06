@@ -10,7 +10,7 @@ It runs only on your machine, at `127.0.0.1:8765`, and opens as its own app that
 
 **Quick start (Linux / macOS):** `git clone https://github.com/TomasArancibia1/planb-ia && cd planb-ia && uv sync && uv run python -m planb`, then open the printed link. Windows has a one-click installer (below).
 
-Status: 2,600+ automated tests on Linux with fake providers (see `tests/`); browser behaviour was checked by hand in Chromium. Anything that could not be tested without a real Windows machine or real API keys is marked "(verify on Windows)" or "(verify)" below. We say so explicitly instead of claiming more than we measured. A Windows CI job runs the same suite but is marked experimental because it still reports known failures (mostly text-encoding and process-handling differences) that are being fixed; Windows is the target platform, so treat the installer as beta.
+Status: 2,600+ automated tests on Linux with fake providers (see `tests/`); browser behaviour was checked by hand in Chromium. Anything that could not be tested without a real Windows machine or real API keys is marked "(verify on Windows)" or "(verify)" below. We say so explicitly instead of claiming more than we measured. A Windows CI job runs the same suite (about 40 POSIX-only tests are skipped there) and was green on its latest run, but it is kept marked experimental because only a few runs back it and the installer itself has not been tried on a real Windows machine; Windows is the target platform, so treat the installer as beta.
 
 ## Why it exists
 
