@@ -395,7 +395,11 @@ def bloqueo(ruta_lock: Path, *, espera_s: float = 15.0, caduca_s: float = 60.0) 
                         ruta_lock.unlink(missing_ok=True)
                         continue
                 except OSError:
-                    continue
+                    # El .lock sigue ahí pero no se pudo leer ni borrar (Windows: otro proceso lo tiene
+                    # abierto). Se espera un instante y se respeta el plazo, igual que con un dueño vivo.
+                    if time.monotonic() <= limite:
+                        time.sleep(0.02)
+                        continue
                 if time.monotonic() > limite:
                     raise ErrorAlmacen(
                         "No se pudo escribir porque el archivo está en uso.",

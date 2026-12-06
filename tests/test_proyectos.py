@@ -6,6 +6,7 @@ import hashlib
 import os
 import sys
 import threading
+import time
 import types
 from pathlib import Path, PureWindowsPath
 
@@ -797,6 +798,26 @@ def test_bloqueo_reintenta_soltar_el_lock_si_otro_lo_tiene_abierto(entorno, monk
     with proyectos.bloqueo(lock):
         assert lock.exists()
     assert fallos["n"] == 5 and not lock.exists()
+
+
+def test_bloqueo_huerfano_que_no_se_puede_borrar_respeta_el_plazo(entorno, monkeypatch):
+    """Si el .lock huérfano no se puede borrar, el bloqueo espera con pausa y falla al vencer el plazo."""
+    lock = entorno.tmp / "z.lock"
+    lock.write_text("999999 0")
+    os.utime(lock, (1, 1))
+    real = Path.unlink
+
+    def unlink_denegado(self, *a, **k):
+        if self == lock:
+            raise PermissionError("en uso")
+        return real(self, *a, **k)
+
+    monkeypatch.setattr(Path, "unlink", unlink_denegado)
+    t0 = time.monotonic()
+    with pytest.raises(ErrorAlmacen) as e, proyectos.bloqueo(lock, espera_s=0.3, caduca_s=10):
+        pass
+    tres_partes(e.value)
+    assert 0.25 < time.monotonic() - t0 < 5
 
 
 def test_listar_proyectos_con_muchos_proyectos_y_uno_roto(entorno):
