@@ -22,6 +22,17 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run pytest -q
 
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv export --frozen --no-dev --no-emit-project -o requirements-audit.txt
+      - run: uvx pip-audit -r requirements-audit.txt --no-deps --disable-pip
+
   windows:
     name: Tests (Windows, experimental)
     runs-on: windows-latest

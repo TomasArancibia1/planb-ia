@@ -159,7 +159,7 @@ Everything was tested against local doubles and against a fake OpenAI-compatible
 
 ## Integration review: attacks against the fully assembled Plan B
 
-This section was written by whoever put the five parts together. It was done the way someone who wants to harm you would do it: against the real server (`planb.servidor` with its middleware, on a free port), a real Chromium and a fake model that obeys the attacker. Each row is a test you can repeat with `uv run pytest tests/test_ataques.py tests/test_e2e.py` (`test_e2e.py` needs Chromium and Playwright and lives only in the development repository; the delivery zip ships `test_ataques.py`). The tests of the previous sections still hold; here we tested that they still hold with everything connected.
+This section was written by whoever put the five parts together. It was done the way someone who wants to harm you would do it: against the real server (`planb.servidor` with its middleware, on a free port), a real Chromium and a fake model that obeys the attacker. Each row is a test you can repeat with `uv run pytest tests/test_ataques.py`; rows marked as manual were checked by hand in a real Chromium and have no automated test yet. The tests of the previous sections still hold; here we tested that they still hold with everything connected.
 
 ### The attacks and what happened
 

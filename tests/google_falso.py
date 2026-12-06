@@ -88,7 +88,7 @@ class _Falla:
 class GoogleFalso:
     client_id: str = "cliente-de-prueba-1234"
     client_secret: str = "secreto-de-prueba-0123456789"
-    email: str = "tomas@example.cl"
+    email: str = "user@example.cl"
     requiere_secreto: bool = False
     ttl: int = 3600
     t: float = 1_800_000_000.0
@@ -111,7 +111,7 @@ class GoogleFalso:
         self.enviados: list[dict[str, Any]] = []
         self.borradores: list[dict[str, Any]] = []
         self.calendarios: list[dict[str, Any]] = [
-            {"id": "primary", "summary": "Tomás", "primary": True, "selected": True},
+            {"id": "primary", "summary": "José", "primary": True, "selected": True},
             {"id": "equipo@example.cl", "summary": "Equipo", "selected": True},
             {"id": "feriados@example.cl", "summary": "Feriados", "selected": False},
         ]
@@ -169,7 +169,7 @@ class GoogleFalso:
         mid: str,
         *,
         de: str = "Ana <ana@empresa.cl>",
-        para: str = "tomas@example.cl",
+        para: str = "user@example.cl",
         asunto: str = "Hola",
         fecha: str = "Mon, 12 Oct 2026 10:00:00 -0300",
         plano: str | None = None,

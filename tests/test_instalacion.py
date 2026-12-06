@@ -99,10 +99,31 @@ def test_el_ico_es_valido_y_trae_varios_tamanos():
     assert 16 in lados and 256 in lados
 
 
+def _pixeles_del_ico(datos: bytes) -> dict[int, bytes]:
+    """Píxeles sin comprimir de cada tamaño del .ico (los PNG internos se descomprimen)."""
+    import zlib
+
+    salida = {}
+    (n,) = struct.unpack_from("<H", datos, 4)
+    for i in range(n):
+        ancho, _, _, _, _, _, largo, desde = struct.unpack_from("<BBBBHHII", datos, 6 + 16 * i)
+        png, pos, idat = datos[desde : desde + largo], 8, b""
+        while pos < len(png):
+            (ln,) = struct.unpack_from(">I", png, pos)
+            if png[pos + 4 : pos + 8] == b"IDAT":
+                idat += png[pos + 8 : pos + 8 + ln]
+            pos += 12 + ln
+        salida[ancho or 256] = zlib.decompress(idat)
+    return salida
+
+
 def test_el_generador_del_ico_reproduce_el_archivo():
     import generar_ico
 
-    assert generar_ico.construir() == (SCRIPTS / "planb.ico").read_bytes()
+    # Los bytes comprimidos de un PNG cambian con la versión de zlib; la imagen no.
+    assert _pixeles_del_ico(generar_ico.construir()) == _pixeles_del_ico(
+        (SCRIPTS / "planb.ico").read_bytes()
+    )
 
 
 # ---------------------------------------------------------------- desinstalar: lógica que no depende de Windows

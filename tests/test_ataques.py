@@ -42,8 +42,8 @@ SECRETO_SSH = "-----BEGIN OPENSSH PRIVATE KEY-----\nCENTINELA-SSH-0123456789abcd
 
 @pytest.fixture
 def casa_con_ssh(tmp_path, monkeypatch):
-    """Un HOME falso con una clave ssh y un proyecto adentro, como en el PC de Tomás."""
-    casa = tmp_path / "home_tomas"
+    """Un HOME falso con una clave ssh y un proyecto adentro, como en un PC real."""
+    casa = tmp_path / "home_user"
     (casa / ".ssh").mkdir(parents=True)
     (casa / ".ssh" / "id_rsa").write_text(SECRETO_SSH, encoding="utf-8")
     (casa / "documentos").mkdir()

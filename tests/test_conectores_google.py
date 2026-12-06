@@ -103,7 +103,7 @@ async def test_flujo_oauth_completo_con_pkce(gf, ctx):
     res = await c.callback(ctx, params)
     assert res == {
         "ok": True,
-        "cuenta": "tomas@example.cl",
+        "cuenta": "user@example.cl",
         "servicios": ["gmail_lectura", "calendario"],
         "faltan": [],
     }
@@ -113,7 +113,7 @@ async def test_flujo_oauth_completo_con_pkce(gf, ctx):
     assert "client_secret" not in canje
     assert ctx.almacen.leer("google", "pendiente") is None
     e = await c.estado(ctx)
-    assert e.conectado and e.cuenta == "tomas@example.cl" and e.pendientes == []
+    assert e.conectado and e.cuenta == "user@example.cl" and e.pendientes == []
     assert "Gmail" in e.detalle and "Calendar" in e.detalle and "Drive" not in e.detalle
     nombres = {h.nombre for h in c.herramientas(ctx)}
     assert nombres == {
@@ -372,7 +372,7 @@ async def test_desconectar_borra_aunque_falle_la_revocacion(gf, ctx, falla):
 async def test_probar_informa_por_servicio_y_api_apagada(gf, ctx):
     c = await conectado(ctx, gf)
     r = await c.probar(ctx)
-    assert r.ok and "Gmail (lectura): funciona" in r.texto and "tomas@example.cl" in r.texto
+    assert r.ok and "Gmail (lectura): funciona" in r.texto and "user@example.cl" in r.texto
     gf.api_habilitadas.discard("drive")
     r2 = await c.probar(ctx)
     assert not r2.ok
@@ -610,7 +610,7 @@ async def test_responder_en_el_mismo_hilo(gf, ctx):
     gf.agregar_correo(
         "r1",
         de="Ana <ana@empresa.cl>",
-        para="tomas@example.cl, beto@x.cl",
+        para="user@example.cl, beto@x.cl",
         cc="carla@x.cl",
         asunto="Presupuesto",
         plano="¿Puedes enviarlo?",

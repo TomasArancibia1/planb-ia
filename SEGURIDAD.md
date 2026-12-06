@@ -159,7 +159,7 @@ Todo se probó contra dobles locales y contra un servidor falso compatible con O
 
 ## Revisión de integración: ataques contra Plan B ya armado
 
-Esta sección la escribió quien juntó las cinco partes. Se hizo como lo haría alguien que quiere dañarte: contra el servidor real (`planb.servidor` con su middleware, en un puerto libre), un Chromium de verdad y un modelo falso que obedece al atacante. Cada fila es una prueba que puedes repetir con `uv run pytest tests/test_ataques.py tests/test_e2e.py` (`test_e2e.py` necesita Chromium y Playwright y está solo en el repositorio de desarrollo; el zip de entrega trae `test_ataques.py`). Las pruebas de las secciones anteriores siguen valiendo; aquí se probó que siguen valiendo con todo conectado.
+Esta sección la escribió quien juntó las cinco partes. Se hizo como lo haría alguien que quiere dañarte: contra el servidor real (`planb.servidor` con su middleware, en un puerto libre), un Chromium de verdad y un modelo falso que obedece al atacante. Cada fila es una prueba que puedes repetir con `uv run pytest tests/test_ataques.py`; las filas marcadas como manuales se comprobaron a mano en un Chromium real y aún no tienen prueba automática. Las pruebas de las secciones anteriores siguen valiendo; aquí se probó que siguen valiendo con todo conectado.
 
 ### Los ataques y qué pasó
 

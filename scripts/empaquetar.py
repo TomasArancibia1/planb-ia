@@ -32,7 +32,7 @@ CARPETAS_FUERA = {
     "test-results",
     "playwright-report",
 }
-# Pruebas que necesitan Chromium y las capturas de contraste: pesan y no sirven en el PC de Tomás.
+# Pruebas que necesitan Chromium y las capturas de contraste: pesan y no sirven en el paquete de instalación.
 ARCHIVOS_FUERA = {
     "tests/test_web.py",
     "tests/test_e2e.py",

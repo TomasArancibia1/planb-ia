@@ -4677,12 +4677,12 @@
   {
    "provider": "nvidia",
    "id": "meta/llama-3.3-70b-instruct",
-   "motivo": "retirado desde 2026-08-26 (410), visto por Tomás"
+   "motivo": "retirado desde 2026-08-26 (410)"
   },
   {
    "provider": "nvidia",
    "id": "meta/llama-3.1-8b-instruct",
-   "motivo": "retirado desde 2026-08-26 (410), visto por Tomás"
+   "motivo": "retirado desde 2026-08-26 (410)"
   },
   {
    "provider": "groq",

@@ -1063,6 +1063,55 @@ def _dentro_de_raiz(tk: str, raiz: Path | None) -> bool:
     return os.path.realpath(r) != os.path.realpath(raiz)
 
 
+_GLOB_CHARS = re.compile(r"[*?\[]")
+_BUSCADORES = ("grep", "egrep", "fgrep", "rg", "ag", "ack")
+_DIRS_RUIDO = {".git", "node_modules", ".venv", "venv", "__pycache__"}
+
+
+def _glob_toca_secreto(tk: str, raiz: Path | None) -> bool:
+    """True si un comodín del argumento (`.e*`, `.en?`, `.e[n]v`) alcanza un archivo de secretos."""
+    if raiz is None:
+        return False
+    t = _tok_norm(tk).replace("\\", "/").split("=")[-1].lstrip("@")
+    if not _GLOB_CHARS.search(t) or t.startswith(("/", "~")) or re.match(r"^[a-z]:", t, re.I):
+        return False
+    patron = t[2:] if t.startswith("./") else t
+    carpeta, _, nombre = patron.rpartition("/")
+    if ".." in carpeta.split("/") or not nombre:
+        return False
+    try:
+        entradas = [x.name for x in (Path(raiz) / carpeta).iterdir()]
+    except (OSError, ValueError):
+        return False
+    for e in entradas:
+        if e.startswith(".") and not nombre.startswith("."):
+            continue  # como en bash, `*` no cubre los archivos ocultos
+        if fnmatch.fnmatchcase(e.lower(), nombre.lower()) and es_secreto(
+            Path(e), codigo_no_cuenta=True
+        ):
+            return True
+    return False
+
+
+def _proyecto_con_secretos(raiz: Path | None) -> bool:
+    """True si el proyecto (hasta 4 niveles) contiene archivos o carpetas de secretos."""
+    if raiz is None:
+        return False
+    base = str(raiz)
+    visto = 0
+    for d, dirs, files in os.walk(base):
+        dirs[:] = [x for x in dirs if x not in _DIRS_RUIDO]
+        if d[len(base) :].count(os.sep) >= 4:
+            dirs[:] = []
+        for nombre in files + dirs:
+            visto += 1
+            if visto > 5000:
+                return False
+            if es_secreto(Path(nombre), codigo_no_cuenta=True):
+                return True
+    return False
+
+
 def _clasificar_ruta(
     tk: str, raiz: Path | None, acum: _Acum, *, escribe: bool, borra: bool = False
 ) -> None:
@@ -1075,6 +1124,9 @@ def _clasificar_ruta(
     h = str(home()).replace("\\", "/").lower()
     if h and h in t:
         acum.add(_BLOQUEADO, "toca la carpeta de datos de Plan B")
+        return
+    if _glob_toca_secreto(tk, raiz):
+        acum.add(_BLOQUEADO, "un comodín alcanza un archivo de secretos o credenciales")
         return
     # un argumento suelto como "token" no es un archivo; el criterio difuso solo vale para rutas
     parece_ruta = " " not in t and ("/" in t or "." in t.rsplit("/", 1)[-1])
@@ -1380,6 +1432,14 @@ def _segmento(tokens: list[str], seg: str, raiz: Path | None, acum: _Acum, depth
         for t in rest
     ):
         acum.add(_BLOQUEADO, f"`{w}` abre una consola remota o escucha conexiones")
+    if (
+        w in _BUSCADORES
+        and (w in ("rg", "ag", "ack") or _recursivo(rest))
+        and _proyecto_con_secretos(raiz)
+    ):
+        acum.add(
+            _PELIGROSO, "busca de forma recursiva en un proyecto que contiene archivos de secretos"
+        )
     if w in _BORRAR:
         return _borrado(w, rest, raiz, acum)
     if w in _SHELLS:
