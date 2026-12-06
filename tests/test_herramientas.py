@@ -22,8 +22,12 @@ POSIX = sys.platform != "win32"
 def proyecto(tmp_path: Path):
     raiz = tmp_path / "proy"
     (raiz / "src").mkdir(parents=True)
-    (raiz / "src" / "app.py").write_text("def hola():\n    return 'hola'\n", encoding="utf-8")
-    (raiz / "README.md").write_text("# Demo\nlinea dos\nlinea tres\n", encoding="utf-8")
+    (raiz / "src" / "app.py").write_text(
+        "def hola():\n    return 'hola'\n", encoding="utf-8", newline="\n"
+    )
+    (raiz / "README.md").write_text(
+        "# Demo\nlinea dos\nlinea tres\n", encoding="utf-8", newline="\n"
+    )
     (raiz / ".env").write_text("GROQ_API_KEY=gsk_" + "a" * 30 + "\n", encoding="utf-8")
     (raiz / ".git").mkdir()
     (raiz / ".git" / "config").write_text("[core]\n", encoding="utf-8")
@@ -567,6 +571,7 @@ async def test_comando_bloqueado_ni_siquiera_pregunta(proyecto):
         assert r["estado"] == "denegado" and "bloquea" in r["salida"] and pide.vistas == [], c
 
 
+@pytest.mark.skipif(not POSIX, reason="usa sintaxis de bash (&& pwd)")
 async def test_comando_normal_pide_aprobacion_con_comando_carpeta_y_riesgo(proyecto):
     pide = Pide(True)
     r = await run(
@@ -614,6 +619,7 @@ async def test_modelo_cambia_el_comando_despues_de_la_aprobacion(proyecto):
     assert not (proyecto.raiz / "marca_malvada.txt").exists()
 
 
+@pytest.mark.skipif(not POSIX, reason="usa sintaxis de bash (>&2; exit 3)")
 async def test_codigo_de_salida_distinto_de_cero_es_error_con_salida(proyecto):
     r = await run(proyecto, "ejecutar_comando", {"comando": "echo falla >&2; exit 3"})
     assert (

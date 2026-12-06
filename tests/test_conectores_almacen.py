@@ -13,6 +13,7 @@ import json
 import logging
 import os
 import stat
+import sys
 import threading
 from pathlib import Path
 
@@ -45,6 +46,7 @@ def test_cumple_el_protocolo(almacen):
         assert callable(getattr(usable, m))
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="en Windows el modo es dpapi")
 def test_modo_archivo_fuera_de_windows_y_avisa(carpeta, caplog):
     with caplog.at_level(logging.WARNING, logger="planb.almacen"):
         a = AlmacenArchivo(carpeta)

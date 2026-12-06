@@ -387,7 +387,7 @@ def test_escrituras_simultaneas_de_procesos_no_corrompen(proyecto, entorno):
         )
         for k in range(5)
     ]
-    salidas = [h.communicate(timeout=120)[1].decode() for h in hijos]
+    salidas = [h.communicate(timeout=120)[1].decode(errors="replace") for h in hijos]
     assert [h.returncode for h in hijos] == [0] * 5, salidas
     mensajes = chats.obtener_chat(c["id"])["mensajes"]
     assert len(mensajes) == 60 and len({m["id"] for m in mensajes}) == 60

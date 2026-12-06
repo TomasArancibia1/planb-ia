@@ -366,9 +366,11 @@ def test_importar_copia_solo_las_conocidas(tmp_path):
 
 def test_importar_preserva_lo_que_ya_habia(aislar_planb, tmp_path):
     aislar_planb.mkdir()
-    (aislar_planb / ".env").write_text("# mío\nGEMINI_API_KEY=ya_estaba_123\n")
+    (aislar_planb / ".env").write_text(
+        "# mío\nGEMINI_API_KEY=ya_estaba_123\n", encoding="utf-8", newline="\n"
+    )
     origen = tmp_path / "o.env"
-    origen.write_text("GROQ_API_KEY=otra_clave_999\n")
+    origen.write_text("GROQ_API_KEY=otra_clave_999\n", encoding="utf-8", newline="\n")
     config.importar_claves(str(origen))
     assert leer_env() == "# mío\nGEMINI_API_KEY=ya_estaba_123\nGROQ_API_KEY=otra_clave_999\n"
 

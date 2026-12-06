@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import sys
 import time
 from pathlib import Path
 from types import SimpleNamespace
@@ -272,6 +273,10 @@ async def test_aprobacion_vencida_cuenta_como_denegada(proyecto, almacen, monkey
     assert s.aprobaciones.estado(s.de("aprobacion")[0]["id"]) == "vencida"
 
 
+POSIX = sys.platform != "win32"
+
+
+@pytest.mark.skipif(not POSIX, reason="la redirección >> de PowerShell escribe UTF-16")
 async def test_doble_clic_en_permitir_ejecuta_una_sola_vez(proyecto, almacen, monkeypatch):
     modelo = ModeloGuion(
         llama("ejecutar_comando", {"comando": "echo x >> contador.txt"}), texto("ok")
@@ -367,6 +372,7 @@ async def test_la_lectura_de_un_archivo_no_dispara_acciones_por_si_sola(
     )
 
 
+@pytest.mark.skipif(not POSIX, reason="la redirección >> de PowerShell escribe UTF-16")
 async def test_modelo_pide_un_comando_y_luego_intenta_otro_con_la_misma_aprobacion(
     proyecto, almacen, monkeypatch
 ):

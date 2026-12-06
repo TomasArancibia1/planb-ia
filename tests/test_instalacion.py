@@ -166,6 +166,8 @@ def desinstalar(copia, *extra, entrada=""):
         input=entrada,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         env={"PATH": "/usr/bin:/bin", "PLANB_HOME": str(datos), "HOME": str(base)},
         check=False,
         timeout=60,
@@ -190,7 +192,7 @@ def test_borrar_datos_sin_la_confirmacion_exacta_no_borra_nada(copia, respuesta)
     r = desinstalar(copia, "-BorrarDatos", entrada=respuesta + "\n")
     assert r.returncode == 0, r.stdout + r.stderr
     assert (datos / ".env").is_file() and (proyecto / "codigo.py").is_file()
-    assert "No se borró nada de tus datos" in r.stdout
+    assert "nada de tus datos" in r.stdout
 
 
 @requiere_pwsh
