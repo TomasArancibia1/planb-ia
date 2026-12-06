@@ -4,7 +4,16 @@ All notable changes to Plan B are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-05
+
+### Security
+- Dependencies bumped for known advisories (pypdf, certifi, opentelemetry-api).
+
+### Changed
+- Docs: attack table rows that were only checked by hand in a browser are now marked as such; README badges and a Linux/macOS quick start.
+
 ### Added
+
 - "Add your own AI": any OpenAI-compatible API (OpenAI, DeepSeek, Together AI, Fireworks, xAI, LM Studio, vLLM, LiteLLM, remote Ollama, proxies) can be added from Settings, Keys with the **＋ Agregar IA** form, with templates, "Detectar modelos" and "Probar y guardar", or from the command line with `python -m planb agregar-ia` and `python -m planb quitar-ia`. They join the model selector, failover, health and Compare like the built-in providers.
 - New API routes: `GET` and `POST /api/proveedores-propios`, `POST /api/proveedores-propios/detectar` and `DELETE /api/proveedores-propios/<id>`.
 - Up to 20 own providers, stored without their key in `proveedores_propios.json`; keys go to the usual key store as `PLANB_KEY_<ID>`.

@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "planb-ia"
-version = "0.1.0"
-description = "Plan B: un mini Claude local para seguir trabajando con IAs gratuitas y abiertas."
+version = "0.1.1"
+description = "Plan B: a local, security-first coding assistant that fails over across free and open LLM providers."
 requires-python = ">=3.12"
 license = "MIT"
 license-files = ["LICENSE"]

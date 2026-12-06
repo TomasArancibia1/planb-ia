@@ -1,12 +1,16 @@
 > 🇬🇧 English version: [README.md](README.md) · 🇨🇱 Esta es la versión en español.
 
+[![CI](https://github.com/TomasArancibia1/planb-ia/actions/workflows/ci.yml/badge.svg)](https://github.com/TomasArancibia1/planb-ia/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) ![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)
+
 # Plan B
 
 **Un respaldo local con modelos gratuitos para cuando se acaban tus tokens de Claude.** Plan B es un chat y agente de programación que corre por completo en tu computador, usa modelos gratuitos y abiertos, trabaja sobre las carpetas de tus proyectos y te pide permiso antes de tocar un archivo o correr un comando.
 
 Corre solo en tu máquina, en `127.0.0.1:8765`, y se abre como una app propia que puedes anclar a la barra de tareas.
 
-Estado: probado en Linux con proveedores falsos y un navegador Chromium. Lo que no se pudo probar sin un Windows real ni claves reales está marcado «(verificar en Windows)» o «(verificar)» más abajo.
+**Inicio rápido (Linux / macOS):** `git clone https://github.com/TomasArancibia1/planb-ia && cd planb-ia && uv sync && uv run python -m planb`, y abre el enlace que imprime. En Windows hay un instalador de un clic (más abajo).
+
+Estado: más de 2.600 pruebas automáticas en Linux con proveedores falsos (mira `tests/`); el comportamiento en el navegador se comprobó a mano en Chromium. Lo que no se pudo probar sin un Windows real ni claves reales está marcado «(verificar en Windows)» o «(verificar)» más abajo.
 
 ## Por qué existe
 
@@ -30,7 +34,7 @@ No abras `instalar.ps1` con doble clic: Windows lo abre en el Bloc de notas en v
 powershell -ExecutionPolicy Bypass -File .\scripts\instalar.ps1
 ```
 
-El script instala `uv` si falta (con el instalador oficial de Astral), crea el entorno de Python 3.12, prepara tu carpeta de datos `%USERPROFILE%\.planb` y crea el acceso directo «Plan B» en el escritorio y en el menú Inicio. Opcional: si encuentra el `.env` del conector multi-llm del autor (junto a una carpeta `Configurar-IAs`; no lo tendrás salvo que uses ese conector), te pregunta antes de copiar las claves; nunca las imprime. Al final pregunta si Plan B debe arrancar solo al iniciar sesión (por defecto, no). (verificar en Windows)
+El script instala `uv` si falta (con el instalador oficial de Astral), crea el entorno de Python 3.12, prepara tu carpeta de datos `%USERPROFILE%\.planb` y crea el acceso directo «Plan B» en el escritorio y en el menú Inicio. Si encuentra un `.env` con claves de proveedores, te pregunta antes de copiarlas; nunca las imprime. Al final pregunta si Plan B debe arrancar solo al iniciar sesión (por defecto, no). (verificar en Windows)
 
 Si prefieres copiar las claves a mano: `.\.venv\Scripts\python.exe -m planb importar-claves C:\ruta\al\.env`. Solo copia las variables que Plan B conoce.
 

@@ -1,12 +1,16 @@
 > 🇨🇱 Versión en español: [README.es.md](README.es.md) · 🇬🇧 This is the English version.
 
+[![CI](https://github.com/TomasArancibia1/planb-ia/actions/workflows/ci.yml/badge.svg)](https://github.com/TomasArancibia1/planb-ia/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) ![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)
+
 # Plan B
 
 **A local, free-model fallback for when your Claude tokens run out.** Plan B is a chat and coding agent that runs entirely on your own computer, uses free and open models, works on your project folders, and asks for your permission before it touches a file or runs a command.
 
 It runs only on your machine, at `127.0.0.1:8765`, and opens as its own app that you can pin to the taskbar.
 
-Status: tested on Linux with fake providers and a Chromium browser (see the test suite in `tests/`). Anything that could not be tested without a real Windows machine or real API keys is marked "(verify on Windows)" or "(verify)" below. We say so explicitly instead of claiming more than we measured.
+**Quick start (Linux / macOS):** `git clone https://github.com/TomasArancibia1/planb-ia && cd planb-ia && uv sync && uv run python -m planb`, then open the printed link. Windows has a one-click installer (below).
+
+Status: 2,600+ automated tests on Linux with fake providers (see `tests/`); browser behaviour was checked by hand in Chromium. Anything that could not be tested without a real Windows machine or real API keys is marked "(verify on Windows)" or "(verify)" below. We say so explicitly instead of claiming more than we measured.
 
 ## Why it exists
 
@@ -21,7 +25,7 @@ Premium coding assistants have usage limits. When you hit one in the middle of a
 
 Requirements: Windows 11, internet access and about 500 MB of free disk space. You do not need to be an administrator.
 
-1. Unzip the release (or clone the repository) into a folder you will not move, for example `C:\Users\your-name\PlanB`.
+1. Download the source zip from the Releases page (or clone the repository) and unzip it into a folder you will not move, for example `C:\Users\your-name\PlanB`.
 2. Double-click `Instalar Plan B.bat` ("Install Plan B"). If Windows shows a blue warning, click "More info" and then "Run anyway".
 
 Do not open `instalar.ps1` by double-clicking it: Windows opens it in Notepad instead of running it. If you prefer the terminal, open PowerShell in that folder and run:
@@ -30,7 +34,7 @@ Do not open `instalar.ps1` by double-clicking it: Windows opens it in Notepad in
 powershell -ExecutionPolicy Bypass -File .\scripts\instalar.ps1
 ```
 
-The script installs `uv` if it is missing (with Astral's official installer), creates the Python 3.12 environment, prepares your data folder `%USERPROFILE%\.planb`, and creates the "Plan B" shortcut on the desktop and in the Start menu. Optional: if it finds the `.env` of the author's own multi-llm connector (next to a `Configurar-IAs` folder; you will not have this unless you use that connector), it asks before copying the keys; it never prints them. At the end it asks whether Plan B should start automatically when you sign in (default: no). (verify on Windows)
+The script installs `uv` if it is missing (with Astral's official installer), creates the Python 3.12 environment, prepares your data folder `%USERPROFILE%\.planb`, and creates the "Plan B" shortcut on the desktop and in the Start menu. If it finds an existing `.env` with provider keys, it asks before copying them; it never prints them. At the end it asks whether Plan B should start automatically when you sign in (default: no). (verify on Windows)
 
 If you prefer to copy your keys by hand: `.\.venv\Scripts\python.exe -m planb importar-claves C:\path\to\.env`. It only copies the variables that Plan B knows.
 
