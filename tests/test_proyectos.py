@@ -821,6 +821,37 @@ def test_bloqueo_respeta_el_plazo_tambien_entre_hilos_del_mismo_proceso(entorno)
         h.join(timeout=30)
 
 
+def test_bloqueo_reintenta_si_el_archivo_esta_pendiente_de_borrado(entorno, monkeypatch):
+    """Windows devuelve PermissionError al abrir un .lock recién borrado por otro proceso."""
+    lock = entorno.tmp / "pd.lock"
+    real = os.open
+    fallos = {"n": 0}
+
+    def open_con_fallos(path, *a, **k):
+        if str(path) == str(lock) and fallos["n"] < 4:
+            fallos["n"] += 1
+            raise PermissionError(13, "pendiente de borrado")
+        return real(path, *a, **k)
+
+    monkeypatch.setattr(os, "open", open_con_fallos)
+    with proyectos.bloqueo(lock, espera_s=5):
+        pass
+    assert fallos["n"] == 4
+    fallos[
+        "n"
+    ] = -10_000  # ahora el error no cesa: debe fallar a tiempo, con el error de tres partes
+
+    def open_siempre_denegado(path, *a, **k):
+        if str(path) == str(lock):
+            raise PermissionError(13, "pendiente de borrado")
+        return real(path, *a, **k)
+
+    monkeypatch.setattr(os, "open", open_siempre_denegado)
+    with pytest.raises(ErrorAlmacen) as e, proyectos.bloqueo(lock, espera_s=0.3):
+        pass
+    tres_partes(e.value)
+
+
 CODIGO_DUENO = """
 import sys, time
 from pathlib import Path

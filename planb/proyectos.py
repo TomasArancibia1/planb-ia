@@ -422,7 +422,14 @@ def bloqueo(
         ruta_lock.parent.mkdir(parents=True, exist_ok=True)
         flags = os.O_CREAT | os.O_RDWR | getattr(os, "O_BINARY", 0)
         while True:
-            fd = os.open(ruta_lock, flags)
+            try:
+                fd = os.open(ruta_lock, flags)
+            except PermissionError:
+                # Windows: otro proceso acaba de borrar el .lock y el archivo sigue "pendiente de borrado".
+                if time.monotonic() > limite:
+                    raise _error_bloqueo(ruta_lock.name, espera_s) from None
+                time.sleep(0.01 + secrets.randbelow(30) / 1000)
+                continue
             try:
                 _lock_os(fd)
                 if sys.platform != "win32":
