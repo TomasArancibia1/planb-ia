@@ -363,6 +363,24 @@ def _proceso_vivo(pid: int) -> bool:
     return True
 
 
+def _error_bloqueo(nombre: str, espera_s: float) -> ErrorAlmacen:
+    return ErrorAlmacen(
+        "No se pudo escribir porque el archivo está en uso.",
+        f"Otro proceso mantiene el bloqueo {nombre} desde hace más de {espera_s:.0f} s.",
+        "Cierra otras ventanas de Plan B y reintenta.",
+    )
+
+
+@contextlib.contextmanager
+def _tomar_candado_local(candado: threading.RLock, espera_s: float, nombre: str) -> Iterator[None]:
+    if not candado.acquire(timeout=max(espera_s, 0)):
+        raise _error_bloqueo(nombre, espera_s)
+    try:
+        yield
+    finally:
+        candado.release()
+
+
 def _lock_os(fd: int) -> None:
     """Toma el bloqueo del sistema operativo sobre ``fd`` sin esperar (OSError si otro lo tiene)."""
     if sys.platform == "win32":  # pragma: no cover - solo en Windows (verificar en Windows)
@@ -397,8 +415,10 @@ def bloqueo(
     del caduca_s
     ruta_lock = Path(ruta_lock)
     candado = _candado_proceso(str(ruta_lock))
-    with candado:
-        limite = time.monotonic() + espera_s
+    limite = (
+        time.monotonic() + espera_s
+    )  # el plazo cubre también la espera entre hilos de este proceso
+    with _tomar_candado_local(candado, espera_s, ruta_lock.name):
         ruta_lock.parent.mkdir(parents=True, exist_ok=True)
         flags = os.O_CREAT | os.O_RDWR | getattr(os, "O_BINARY", 0)
         while True:
@@ -419,11 +439,7 @@ def bloqueo(
             except OSError:
                 os.close(fd)
                 if time.monotonic() > limite:
-                    raise ErrorAlmacen(
-                        "No se pudo escribir porque el archivo está en uso.",
-                        f"Otro proceso mantiene el bloqueo {ruta_lock.name} desde hace más de {espera_s:.0f} s.",
-                        "Cierra otras ventanas de Plan B y reintenta.",
-                    ) from None
+                    raise _error_bloqueo(ruta_lock.name, espera_s) from None
                 time.sleep(0.01 + secrets.randbelow(30) / 1000)
         try:
             yield

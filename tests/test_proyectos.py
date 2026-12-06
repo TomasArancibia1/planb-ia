@@ -798,6 +798,29 @@ def test_bloqueo_tomado_por_otro_falla_a_tiempo_con_error_de_tres_partes(entorno
         os.close(fd)
 
 
+def test_bloqueo_respeta_el_plazo_tambien_entre_hilos_del_mismo_proceso(entorno):
+    lock = entorno.tmp / "h.lock"
+    dentro, soltar = threading.Event(), threading.Event()
+
+    def dueno():
+        with proyectos.bloqueo(lock):
+            dentro.set()
+            soltar.wait(30)
+
+    h = threading.Thread(target=dueno)
+    h.start()
+    try:
+        assert dentro.wait(10)
+        t0 = time.monotonic()
+        with pytest.raises(ErrorAlmacen) as e, proyectos.bloqueo(lock, espera_s=0.3):
+            pass
+        tres_partes(e.value)
+        assert 0.25 < time.monotonic() - t0 < 5
+    finally:
+        soltar.set()
+        h.join(timeout=30)
+
+
 CODIGO_DUENO = """
 import sys, time
 from pathlib import Path
