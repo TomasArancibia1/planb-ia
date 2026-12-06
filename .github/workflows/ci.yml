@@ -45,4 +45,16 @@ jobs:
         with:
           python-version: "3.12"
       - run: uv sync --frozen
-      - run: uv run pytest -q
+      - name: Run tests
+        shell: pwsh
+        run: |
+          uv run pytest -q --tb=short -rf 2>&1 | Tee-Object -FilePath win-tests.log
+          exit $LASTEXITCODE
+      - name: Failure summary
+        if: failure()
+        shell: pwsh
+        run: |
+          $l = Get-Content win-tests.log | Where-Object { $_ -match '^(FAILED|E  )' } | Select-Object -First 120
+          $m = ($l -join '%0A')
+          if ($m.Length -gt 60000) { $m = $m.Substring(0, 60000) }
+          Write-Output "::error title=Windows test failures::$m"
