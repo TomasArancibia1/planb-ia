@@ -54,7 +54,8 @@ jobs:
         if: failure()
         shell: pwsh
         run: |
-          $l = Get-Content win-tests.log | Where-Object { $_ -match '^(FAILED|E  )' } | Select-Object -First 120
+          $f = Get-Content win-tests.log | Where-Object { $_ -match '^FAILED' } | ForEach-Object { $_.Substring(0, [Math]::Min($_.Length, 140)) }
+          $l = @($f) + @(Get-Content win-tests.log | Where-Object { $_ -match '^E  ' } | Select-Object -First 30)
           $m = ($l -join '%0A')
           if ($m.Length -gt 60000) { $m = $m.Substring(0, 60000) }
           Write-Output "::error title=Windows test failures::$m"
