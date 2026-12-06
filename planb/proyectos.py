@@ -440,10 +440,9 @@ def bloqueo(
                     if (actual.st_ino, actual.st_dev) != (mio.st_ino, mio.st_dev):
                         raise OSError("el archivo de bloqueo cambió")
                 break
-            except FileNotFoundError:
-                os.close(fd)
-                continue
-            except OSError:
+            except (
+                OSError
+            ):  # incluye FileNotFoundError: se cierra, se espera un instante y se respeta el plazo
                 os.close(fd)
                 if time.monotonic() > limite:
                     raise _error_bloqueo(ruta_lock.name, espera_s) from None

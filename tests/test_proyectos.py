@@ -852,6 +852,24 @@ def test_bloqueo_reintenta_si_el_archivo_esta_pendiente_de_borrado(entorno, monk
     tres_partes(e.value)
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="la comprobación de inodo solo existe en POSIX")
+def test_bloqueo_respeta_el_plazo_si_el_lock_desaparece_una_y_otra_vez(entorno, monkeypatch):
+    lock = entorno.tmp / "fn.lock"
+    real = Path.stat
+
+    def stat_sin_archivo(self, *a, **k):
+        if self == lock:
+            raise FileNotFoundError(2, "otro proceso lo borró")
+        return real(self, *a, **k)
+
+    monkeypatch.setattr(Path, "stat", stat_sin_archivo)
+    t0 = time.monotonic()
+    with pytest.raises(ErrorAlmacen) as e, proyectos.bloqueo(lock, espera_s=0.3):
+        pass
+    tres_partes(e.value)
+    assert 0.25 < time.monotonic() - t0 < 5
+
+
 CODIGO_DUENO = """
 import sys, time
 from pathlib import Path
