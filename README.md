@@ -23,7 +23,7 @@ Premium coding assistants have usage limits. When you hit one in the middle of a
 
 ## Install
 
-Requirements: Windows 11, internet access and about 500 MB of free disk space. You do not need to be an administrator.
+Requirements: Windows 11 (64-bit x64), internet access and about 500 MB of free disk space. You do not need to be an administrator. On ARM64 Windows, install `uv` yourself first (`winget install --id=astral-sh.uv -e`); the installer only downloads `uv` automatically for x64.
 
 1. Download the source zip from the Releases page (or clone the repository) and unzip it into a folder you will not move, for example `C:\Users\your-name\PlanB`.
 2. Double-click `Instalar Plan B.bat` ("Install Plan B"). If Windows shows a blue warning, click "More info" and then "Run anyway".

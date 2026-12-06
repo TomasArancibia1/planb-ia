@@ -23,7 +23,7 @@ Los asistentes de programación premium tienen límites de uso. Cuando llegas al
 
 ## Instalar
 
-Necesitas Windows 11, internet y unos 500 MB libres. No hace falta ser administrador.
+Necesitas Windows 11 (64 bits, x64), internet y unos 500 MB libres. No hace falta ser administrador. En Windows ARM64, instala `uv` tú antes (`winget install --id=astral-sh.uv -e`); el instalador solo descarga `uv` automáticamente para x64.
 
 1. Descomprime la versión publicada (o clona el repositorio) en una carpeta que no vayas a mover, por ejemplo `C:\Users\tu-nombre\PlanB`.
 2. Haz doble clic en `Instalar Plan B.bat`. Si Windows muestra un aviso azul, pulsa «Más información» y «Ejecutar de todas formas».
