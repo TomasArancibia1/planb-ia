@@ -69,10 +69,9 @@ def test_instalar_cumple_lo_prometido():
         'powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"' in ps
     )
     assert "& $uv sync --no-dev --frozen" in ps
-    # pregunta antes de copiar claves y por defecto no lo hace; el inicio con Windows también es opt-in
-    assert "Preguntar '¿Copio de ahí solo las claves de los proveedores de Plan B?' $false" in ps
+    # las claves solo se importan si el usuario pasa -ImportarClaves; el inicio con Windows es opt-in
     assert "arranque solo al iniciar sesión en Windows?' $false" in ps
-    assert "Configurar-IAs" in ps and "importar-claves" in ps
+    assert "ImportarClaves" in ps and "importar-claves" in ps and "Configurar-IAs" not in ps
     # nunca muestra una clave: no lee ni imprime el contenido del .env
     assert "Get-Content" not in ps and "Select-String" not in ps and "ReadAllText" not in ps
     assert "RunAs" not in ps and "-Verb" not in ps  # sin pedir administrador

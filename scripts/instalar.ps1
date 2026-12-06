@@ -113,33 +113,11 @@ $Datos = if ($env:PLANB_HOME) { $env:PLANB_HOME } else { Join-Path $env:USERPROF
 New-Item -ItemType Directory -Force -Path $Datos | Out-Null
 Decir "Tus chats de proyectos viven dentro de cada proyecto; aquí quedan claves, ajustes e índice: $Datos"
 
-# 4. claves del conector multi-llm
+# 4. claves (opcional: solo si pasas -ImportarClaves <ruta a un .env>)
 Decir 'Paso 4 de 5: claves.'
-function Buscar-EnvMultiLlm {
-    $bases = @(
-        [Environment]::GetFolderPath('Desktop'), [Environment]::GetFolderPath('MyDocuments'),
-        (Join-Path $env:USERPROFILE 'Downloads'), $env:USERPROFILE,
-        (Join-Path $env:USERPROFILE 'OneDrive'), (Join-Path $env:USERPROFILE 'OneDrive\Desktop'),
-        (Join-Path $env:USERPROFILE 'OneDrive\Documents'), 'C:\'
-    ) | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Select-Object -Unique
-    foreach ($b in $bases) {
-        $carpeta = Join-Path $b 'Configurar-IAs'
-        if (Test-Path -LiteralPath $carpeta) {
-            $env_ = Get-ChildItem -LiteralPath $carpeta -Filter '.env' -Recurse -Depth 2 -Force -File -ErrorAction SilentlyContinue | Select-Object -First 1
-            if ($env_) { return $env_.FullName }
-        }
-    }
-    return $null
-}
 $origen = $ImportarClaves
 if (-not $origen) {
-    $hallado = Buscar-EnvMultiLlm
-    if ($hallado) {
-        Decir "Encontré el .env del conector multi-llm en: $hallado"
-        if (Preguntar '¿Copio de ahí solo las claves de los proveedores de Plan B?' $false) { $origen = $hallado }
-    } else {
-        Decir 'No encontré el .env del conector multi-llm. Puedes pegar las claves después en Ajustes.'
-    }
+    Decir 'Puedes pegar las claves después en Ajustes.'
 }
 if ($origen) {
     & $Python -m planb importar-claves $origen
