@@ -64,8 +64,9 @@ if (-not $uv) {
             'Instálalo tú con: winget install --id=astral-sh.uv -e   y vuelve a ejecutar este script.'
     }
     try {
-        # Comando oficial de docs.astral.sh/uv/getting-started/installation
-        powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+        # Comando oficial de docs.astral.sh/uv/getting-started/installation, con la
+        # version fijada para que el script descargado no cambie sin que nadie lo revise.
+        powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/0.13.9/install.ps1 | iex"
     } catch {
         Fallar 'No se pudo instalar uv.',
             "El instalador de Astral falló: $($_.Exception.Message)",

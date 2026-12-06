@@ -4,6 +4,12 @@ All notable changes to Plan B are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Security
+- The installer now downloads a pinned version of the official `uv` installer (0.13.9) instead of the moving latest script, and the README says how to install `uv` yourself with `winget`.
+
+### Docs
+- README (EN/ES) states plainly that the Windows CI job is experimental and still reports known failures.
+
 ## [0.1.2] - 2026-12-06
 
 ### Security

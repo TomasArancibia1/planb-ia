@@ -10,7 +10,7 @@ It runs only on your machine, at `127.0.0.1:8765`, and opens as its own app that
 
 **Quick start (Linux / macOS):** `git clone https://github.com/TomasArancibia1/planb-ia && cd planb-ia && uv sync && uv run python -m planb`, then open the printed link. Windows has a one-click installer (below).
 
-Status: 2,600+ automated tests on Linux with fake providers (see `tests/`); browser behaviour was checked by hand in Chromium. Anything that could not be tested without a real Windows machine or real API keys is marked "(verify on Windows)" or "(verify)" below. We say so explicitly instead of claiming more than we measured.
+Status: 2,600+ automated tests on Linux with fake providers (see `tests/`); browser behaviour was checked by hand in Chromium. Anything that could not be tested without a real Windows machine or real API keys is marked "(verify on Windows)" or "(verify)" below. We say so explicitly instead of claiming more than we measured. A Windows CI job runs the same suite but is marked experimental because it still reports known failures (mostly text-encoding and process-handling differences) that are being fixed; Windows is the target platform, so treat the installer as beta.
 
 ## Why it exists
 
@@ -34,7 +34,7 @@ Do not open `instalar.ps1` by double-clicking it: Windows opens it in Notepad in
 powershell -ExecutionPolicy Bypass -File .\scripts\instalar.ps1
 ```
 
-The script installs `uv` if it is missing (with Astral's official installer), creates the Python 3.12 environment, prepares your data folder `%USERPROFILE%\.planb`, and creates the "Plan B" shortcut on the desktop and in the Start menu. If it finds an existing `.env` with provider keys, it asks before copying them; it never prints them. At the end it asks whether Plan B should start automatically when you sign in (default: no). (verify on Windows)
+The script installs `uv` if it is missing (with Astral's official installer, pinned to version 0.13.9; or install it yourself first with `winget install --id=astral-sh.uv -e`), creates the Python 3.12 environment, prepares your data folder `%USERPROFILE%\.planb`, and creates the "Plan B" shortcut on the desktop and in the Start menu. If it finds an existing `.env` with provider keys, it asks before copying them; it never prints them. At the end it asks whether Plan B should start automatically when you sign in (default: no). (verify on Windows)
 
 If you prefer to copy your keys by hand: `.\.venv\Scripts\python.exe -m planb importar-claves C:\path\to\.env`. It only copies the variables that Plan B knows.
 

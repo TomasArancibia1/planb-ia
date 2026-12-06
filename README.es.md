@@ -10,7 +10,7 @@ Corre solo en tu máquina, en `127.0.0.1:8765`, y se abre como una app propia qu
 
 **Inicio rápido (Linux / macOS):** `git clone https://github.com/TomasArancibia1/planb-ia && cd planb-ia && uv sync && uv run python -m planb`, y abre el enlace que imprime. En Windows hay un instalador de un clic (más abajo).
 
-Estado: más de 2.600 pruebas automáticas en Linux con proveedores falsos (mira `tests/`); el comportamiento en el navegador se comprobó a mano en Chromium. Lo que no se pudo probar sin un Windows real ni claves reales está marcado «(verificar en Windows)» o «(verificar)» más abajo.
+Estado: más de 2.600 pruebas automáticas en Linux con proveedores falsos (mira `tests/`); el comportamiento en el navegador se comprobó a mano en Chromium. Lo que no se pudo probar sin un Windows real ni claves reales está marcado «(verificar en Windows)» o «(verificar)» más abajo. Un job de CI en Windows ejecuta la misma suite pero está marcado experimental porque aún reporta fallas conocidas (sobre todo diferencias de codificación de texto y manejo de procesos) que se están corrigiendo; Windows es la plataforma objetivo, así que trata el instalador como beta.
 
 ## Por qué existe
 
@@ -34,7 +34,7 @@ No abras `instalar.ps1` con doble clic: Windows lo abre en el Bloc de notas en v
 powershell -ExecutionPolicy Bypass -File .\scripts\instalar.ps1
 ```
 
-El script instala `uv` si falta (con el instalador oficial de Astral), crea el entorno de Python 3.12, prepara tu carpeta de datos `%USERPROFILE%\.planb` y crea el acceso directo «Plan B» en el escritorio y en el menú Inicio. Si encuentra un `.env` con claves de proveedores, te pregunta antes de copiarlas; nunca las imprime. Al final pregunta si Plan B debe arrancar solo al iniciar sesión (por defecto, no). (verificar en Windows)
+El script instala `uv` si falta (con el instalador oficial de Astral, fijado a la versión 0.13.9; o instálalo tú antes con `winget install --id=astral-sh.uv -e`), crea el entorno de Python 3.12, prepara tu carpeta de datos `%USERPROFILE%\.planb` y crea el acceso directo «Plan B» en el escritorio y en el menú Inicio. Si encuentra un `.env` con claves de proveedores, te pregunta antes de copiarlas; nunca las imprime. Al final pregunta si Plan B debe arrancar solo al iniciar sesión (por defecto, no). (verificar en Windows)
 
 Si prefieres copiar las claves a mano: `.\.venv\Scripts\python.exe -m planb importar-claves C:\ruta\al\.env`. Solo copia las variables que Plan B conoce.
 
