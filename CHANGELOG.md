@@ -10,6 +10,7 @@ All notable changes to Plan B are documented here. The format follows [Keep a Ch
 - Dependencies bumped for known advisories (pypdf, certifi, opentelemetry-api).
 
 ### Changed
+- Test: the hostile-input redaction timing test now measures CPU time, so a stalled shared CI runner no longer fails it.
 - Docs: attack table rows that were only checked by hand in a browser are now marked as such; README badges and a Linux/macOS quick start.
 
 ### Added

@@ -1456,9 +1456,11 @@ def test_redactar_es_lineal_con_entradas_hostiles(i):
     texto = TEXTOS_HOSTILES[i]
     import time
 
-    t0 = time.perf_counter()
+    # CPU time, not wall time: a busy shared CI runner can stall the process
+    # for seconds without the code being slow (the real cost here is ~0.1 s).
+    t0 = time.process_time()
     redactar(texto)
-    assert time.perf_counter() - t0 < 3.0
+    assert time.process_time() - t0 < 3.0
 
 
 def test_redactar_clave_privada_truncada_sin_final():
