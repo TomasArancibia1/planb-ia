@@ -210,7 +210,12 @@ def test_renombrar_y_borrar(proyecto, entorno):
         chats.obtener_chat(c["id"])
     with pytest.raises(NoEncontrado):
         chats.borrar_chat(c["id"])
-    assert list((proyecto.dir_planb / "chats").iterdir()) == []  # sin .lock ni temporales
+    restos = [
+        f.name for f in (proyecto.dir_planb / "chats").iterdir() if not f.name.endswith(".lock")
+    ]
+    assert (
+        restos == []
+    )  # sin temporales (en Windows puede quedar un .lock vacío si otro lo tenía abierto)
 
 
 def test_listar_chats_ordenado_con_resumen(proyecto):

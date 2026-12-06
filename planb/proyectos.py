@@ -363,73 +363,82 @@ def _proceso_vivo(pid: int) -> bool:
     return True
 
 
-def _dueno_muerto(ruta_lock: Path) -> bool:
-    """True si el .lock lo dejó un proceso que ya no existe (cierre brusco)."""
-    try:
-        pid = int(ruta_lock.read_text(encoding="ascii").split()[0])
-    except (OSError, ValueError, IndexError):
-        return False  # vacío o ilegible: el dueño puede estar escribiéndolo ahora mismo
-    return not _proceso_vivo(pid)
+def _lock_os(fd: int) -> None:
+    """Toma el bloqueo del sistema operativo sobre ``fd`` sin esperar (OSError si otro lo tiene)."""
+    if sys.platform == "win32":  # pragma: no cover - solo en Windows (verificar en Windows)
+        import msvcrt
+
+        os.lseek(fd, 0, os.SEEK_SET)
+        msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)  # type: ignore[attr-defined]
+    else:
+        import fcntl
+
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+
+def _unlock_os(fd: int) -> None:
+    if sys.platform == "win32":  # pragma: no cover - solo en Windows (verificar en Windows)
+        import msvcrt
+
+        os.lseek(fd, 0, os.SEEK_SET)
+        msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)  # type: ignore[attr-defined]
 
 
 @contextlib.contextmanager
-def bloqueo(ruta_lock: Path, *, espera_s: float = 15.0, caduca_s: float = 60.0) -> Iterator[None]:
-    """Bloqueo simple entre hilos y procesos: archivo creado con O_EXCL que guarda el pid del dueño.
+def bloqueo(
+    ruta_lock: Path, *, espera_s: float = 15.0, caduca_s: float | None = None
+) -> Iterator[None]:
+    """Bloqueo entre hilos y procesos con un bloqueo del sistema operativo sobre ``ruta_lock``.
 
-    Si el dueño ya no existe o el archivo tiene más de ``caduca_s`` segundos, se considera huérfano
-    (cierre brusco) y se rompe. Alcanza para un usuario con un par de pestañas; no es una base de datos.
+    El sistema lo libera solo cuando el dueño cierra el archivo o termina (aunque sea de golpe), así
+    que no hay bloqueos huérfanos ni hace falta adivinar si el dueño murió. ``caduca_s`` se acepta por
+    compatibilidad y ya no se usa. Alcanza para un usuario con un par de pestañas; no es una base de datos.
     """
+    del caduca_s
     ruta_lock = Path(ruta_lock)
     candado = _candado_proceso(str(ruta_lock))
     with candado:
         limite = time.monotonic() + espera_s
         ruta_lock.parent.mkdir(parents=True, exist_ok=True)
+        flags = os.O_CREAT | os.O_RDWR | getattr(os, "O_BINARY", 0)
         while True:
+            fd = os.open(ruta_lock, flags)
             try:
-                fd = os.open(ruta_lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-            except FileExistsError:
-                try:
-                    if time.time() - ruta_lock.stat().st_mtime > caduca_s or _dueno_muerto(
-                        ruta_lock
-                    ):
-                        ruta_lock.unlink(missing_ok=True)
-                        continue
-                except OSError:
-                    # El .lock sigue ahí pero no se pudo leer ni borrar (Windows: otro proceso lo tiene
-                    # abierto). Se espera un instante y se respeta el plazo, igual que con un dueño vivo.
-                    if time.monotonic() <= limite:
-                        time.sleep(0.02)
-                        continue
+                _lock_os(fd)
+                if sys.platform != "win32":
+                    # Otro proceso pudo borrar y recrear el archivo entre el open y el flock: el bloqueo
+                    # tomado sería sobre un archivo que ya no está en la ruta. Se reintenta.
+                    actual = ruta_lock.stat()
+                    mio = os.fstat(fd)
+                    if (actual.st_ino, actual.st_dev) != (mio.st_ino, mio.st_dev):
+                        raise OSError("el archivo de bloqueo cambió")
+                break
+            except FileNotFoundError:
+                os.close(fd)
+                continue
+            except OSError:
+                os.close(fd)
                 if time.monotonic() > limite:
                     raise ErrorAlmacen(
                         "No se pudo escribir porque el archivo está en uso.",
                         f"Otro proceso mantiene el bloqueo {ruta_lock.name} desde hace más de {espera_s:.0f} s.",
-                        "Cierra otras ventanas de Plan B y reintenta; si persiste, borra ese archivo .lock.",
+                        "Cierra otras ventanas de Plan B y reintenta.",
                     ) from None
                 time.sleep(0.01 + secrets.randbelow(30) / 1000)
-                continue
-            except PermissionError:
-                # En Windows, borrar un .lock ajeno puede dar PermissionError transitorio.
-                if time.monotonic() > limite:
-                    raise
-                time.sleep(0.02)
-                continue
-            break
         try:
-            os.write(fd, f"{os.getpid()} {time.time()}".encode())
-            os.close(fd)
             yield
         finally:
-            # En Windows el unlink falla si otro proceso tiene el .lock abierto un instante (lee el pid
-            # del dueño); si se ignorara, el bloqueo quedaría huérfano con el dueño vivo. Se reintenta.
-            for _ in range(150):
-                try:
-                    ruta_lock.unlink()
-                    break
-                except FileNotFoundError:
-                    break
-                except OSError:
-                    time.sleep(0.02)
+            try:
+                if sys.platform != "win32":
+                    # Se borra con el bloqueo tomado: quien ya abrió este archivo lo detecta al comparar.
+                    with contextlib.suppress(OSError):
+                        ruta_lock.unlink()
+                _unlock_os(fd)
+            finally:
+                os.close(fd)
+                if sys.platform == "win32":  # pragma: no cover - solo en Windows
+                    with contextlib.suppress(OSError):
+                        ruta_lock.unlink()  # falla si otro proceso lo tiene abierto: es lo que se quiere
 
 
 def escribir_atomico(ruta: Path, datos: str | bytes) -> None:

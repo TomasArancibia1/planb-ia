@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import subprocess
 import sys
 import threading
 import time
@@ -11,6 +12,7 @@ import types
 from pathlib import Path, PureWindowsPath
 
 import pytest
+from test_chats import entorno_hijo
 
 from planb import chats, proyectos
 from planb.proyectos import (
@@ -754,7 +756,7 @@ def test_escritura_atomica_no_deja_archivo_a_medias(entorno, monkeypatch):
     assert [f.name for f in entorno.tmp.glob(".datos.json.*.tmp")] == []
 
 
-def test_bloqueo_excluye_entre_hilos_y_rompe_bloqueos_huerfanos(entorno):
+def test_bloqueo_excluye_entre_hilos(entorno):
     lock = entorno.tmp / "x.lock"
     contador = {"v": 0, "max": 0, "dentro": 0}
 
@@ -769,55 +771,62 @@ def test_bloqueo_excluye_entre_hilos_y_rompe_bloqueos_huerfanos(entorno):
     hilos = [threading.Thread(target=trabajo) for _ in range(6)]
     [h.start() for h in hilos]
     [h.join() for h in hilos]
-    assert contador["v"] == 120 and contador["max"] == 1 and not lock.exists()
-    # Un .lock viejo de un proceso muerto no bloquea para siempre.
-    lock.write_text("999 0")
+    assert contador["v"] == 120 and contador["max"] == 1
+
+
+def test_bloqueo_ignora_un_lock_viejo_de_un_proceso_muerto(entorno):
+    lock = entorno.tmp / "v.lock"
+    lock.write_text(
+        "999999 0"
+    )  # restos de un cierre brusco: el archivo existe, nadie lo tiene tomado
     os.utime(lock, (1, 1))
-    with proyectos.bloqueo(lock, caduca_s=10):
-        pass
-    # Uno reciente sí bloquea, y el error es de tres partes.
-    lock.write_text(f"{os.getpid()} 0")  # un pid vivo y portable (pid 1 no existe en Windows)
-    with pytest.raises(ErrorAlmacen) as e, proyectos.bloqueo(lock, espera_s=0.2):
-        pass
-    tres_partes(e.value)
-
-
-def test_bloqueo_reintenta_soltar_el_lock_si_otro_lo_tiene_abierto(entorno, monkeypatch):
-    """En Windows el unlink falla un instante si otro proceso lee el .lock; no debe quedar huérfano."""
-    lock = entorno.tmp / "y.lock"
-    real = Path.unlink
-    fallos = {"n": 0}
-
-    def unlink_con_fallos(self, *a, **k):
-        if self == lock and fallos["n"] < 5:
-            fallos["n"] += 1
-            raise PermissionError("en uso")
-        return real(self, *a, **k)
-
-    monkeypatch.setattr(Path, "unlink", unlink_con_fallos)
     with proyectos.bloqueo(lock):
-        assert lock.exists()
-    assert fallos["n"] == 5 and not lock.exists()
-
-
-def test_bloqueo_huerfano_que_no_se_puede_borrar_respeta_el_plazo(entorno, monkeypatch):
-    """Si el .lock huérfano no se puede borrar, el bloqueo espera con pausa y falla al vencer el plazo."""
-    lock = entorno.tmp / "z.lock"
-    lock.write_text("999999 0")
-    os.utime(lock, (1, 1))
-    real = Path.unlink
-
-    def unlink_denegado(self, *a, **k):
-        if self == lock:
-            raise PermissionError("en uso")
-        return real(self, *a, **k)
-
-    monkeypatch.setattr(Path, "unlink", unlink_denegado)
-    t0 = time.monotonic()
-    with pytest.raises(ErrorAlmacen) as e, proyectos.bloqueo(lock, espera_s=0.3, caduca_s=10):
         pass
-    tres_partes(e.value)
-    assert 0.25 < time.monotonic() - t0 < 5
+
+
+def test_bloqueo_tomado_por_otro_falla_a_tiempo_con_error_de_tres_partes(entorno):
+    lock = entorno.tmp / "t.lock"
+    fd = os.open(lock, os.O_CREAT | os.O_RDWR | getattr(os, "O_BINARY", 0))
+    try:
+        proyectos._lock_os(fd)  # otro dueño, con su propio descriptor
+        t0 = time.monotonic()
+        with pytest.raises(ErrorAlmacen) as e, proyectos.bloqueo(lock, espera_s=0.3):
+            pass
+        tres_partes(e.value)
+        assert 0.25 < time.monotonic() - t0 < 5
+    finally:
+        os.close(fd)
+
+
+CODIGO_DUENO = """
+import sys, time
+from pathlib import Path
+from planb import proyectos
+with proyectos.bloqueo(Path(sys.argv[1])):
+    print("listo", flush=True)
+    time.sleep(120)
+"""
+
+
+def test_bloqueo_se_libera_solo_si_el_dueno_muere_de_golpe(entorno):
+    lock = entorno.tmp / "m.lock"
+    hijo = subprocess.Popen(
+        [sys.executable, "-c", CODIGO_DUENO, str(lock)],
+        stdout=subprocess.PIPE,
+        env=entorno_hijo(entorno),
+    )
+    try:
+        assert hijo.stdout.readline().strip() == b"listo"
+        with pytest.raises(ErrorAlmacen), proyectos.bloqueo(lock, espera_s=0.3):
+            pass  # mientras vive, nadie más entra
+        hijo.kill()
+        hijo.wait(timeout=30)
+        with proyectos.bloqueo(lock, espera_s=10):
+            pass  # muerto de golpe: el sistema soltó el bloqueo
+    finally:
+        hijo.kill()
+        hijo.wait(timeout=30)
+        hijo.stdout.close()
 
 
 def test_listar_proyectos_con_muchos_proyectos_y_uno_roto(entorno):

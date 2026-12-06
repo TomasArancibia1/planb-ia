@@ -9,7 +9,7 @@ All notable changes to Plan B are documented here. The format follows [Keep a Ch
 
 ### Docs
 - README (EN/ES) states plainly that the Windows CI job is experimental (green on its latest run, installer not tried on a real Windows machine).
-- Fix: the project lock file is now released with retries on Windows, so a process reading it no longer leaves it orphaned.
+- Fix: the lock used for chat and project files is now an operating-system lock (flock / msvcrt), released automatically if the owner dies, so there are no orphan locks and two processes can no longer both recover the same stale lock.
 
 ## [0.1.2] - 2026-12-06
 
