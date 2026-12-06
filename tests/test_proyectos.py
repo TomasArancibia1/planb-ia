@@ -182,7 +182,11 @@ def test_raiz_dentro_de_planb_home_o_que_la_contiene(entorno):
         tres_partes(e.value)
     with pytest.raises(ErrorValidacion) as e:
         proyectos.crear_proyecto("Malo", str(entorno.tmp))  # contiene a PLANB_HOME
-    assert "Contiene" in e.value.por_que
+    tres_partes(e.value)
+    if (
+        sys.platform != "win32"
+    ):  # en Windows el temporal cae bajo AppData y se rechaza antes como carpeta del sistema
+        assert "Contiene" in e.value.por_que
     assert not (entorno.home / "general" / ".planb").exists()
 
 
@@ -771,10 +775,28 @@ def test_bloqueo_excluye_entre_hilos_y_rompe_bloqueos_huerfanos(entorno):
     with proyectos.bloqueo(lock, caduca_s=10):
         pass
     # Uno reciente sí bloquea, y el error es de tres partes.
-    lock.write_text("1 0")
+    lock.write_text(f"{os.getpid()} 0")  # un pid vivo y portable (pid 1 no existe en Windows)
     with pytest.raises(ErrorAlmacen) as e, proyectos.bloqueo(lock, espera_s=0.2):
         pass
     tres_partes(e.value)
+
+
+def test_bloqueo_reintenta_soltar_el_lock_si_otro_lo_tiene_abierto(entorno, monkeypatch):
+    """En Windows el unlink falla un instante si otro proceso lee el .lock; no debe quedar huérfano."""
+    lock = entorno.tmp / "y.lock"
+    real = Path.unlink
+    fallos = {"n": 0}
+
+    def unlink_con_fallos(self, *a, **k):
+        if self == lock and fallos["n"] < 5:
+            fallos["n"] += 1
+            raise PermissionError("en uso")
+        return real(self, *a, **k)
+
+    monkeypatch.setattr(Path, "unlink", unlink_con_fallos)
+    with proyectos.bloqueo(lock):
+        assert lock.exists()
+    assert fallos["n"] == 5 and not lock.exists()
 
 
 def test_listar_proyectos_con_muchos_proyectos_y_uno_roto(entorno):

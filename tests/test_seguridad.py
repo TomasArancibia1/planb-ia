@@ -1458,7 +1458,9 @@ def test_redactar_es_lineal_con_entradas_hostiles(i):
     # for seconds without the code being slow (the real cost here is ~0.1 s).
     t0 = time.process_time()
     redactar(texto)
-    assert time.process_time() - t0 < 3.0
+    # Un runner de Windows es mucho más lento; un retroceso catastrófico tardaría órdenes de magnitud más.
+    limite = 12.0 if sys.platform == "win32" else 3.0
+    assert time.process_time() - t0 < limite
 
 
 def test_redactar_clave_privada_truncada_sin_final():

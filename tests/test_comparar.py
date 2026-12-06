@@ -159,17 +159,27 @@ async def test_cancelar_corta_todas_las_columnas_y_devuelve_lo_parcial(falso):
     falso.programar("groq", ok("uno dos tres cuatro cinco seis siete ocho", demora_chunk_s=0.12))
     falso.programar("gemini", ok("a b c d e f g h i j k l", demora_chunk_s=0.12))
     ev = asyncio.Event()
-    asyncio.get_running_loop().call_later(0.4, ev.set)
     rec = Recolector()
+
+    async def cancelar_con_texto_en_ambas():
+        # espera a que las dos columnas hayan emitido algo (no un reloj fijo: un runner lento no lo rompe)
+        for _ in range(400):
+            if {e["columna"] for e in rec.eventos if e["tipo"] == "delta"} >= {0, 1}:
+                break
+            await asyncio.sleep(0.025)
+        ev.set()
+
+    tarea = asyncio.get_running_loop().create_task(cancelar_con_texto_en_ambas())
     t0 = time.monotonic()
     res = await comparar("hola", [("groq", "a"), ("gemini", "b")], rec, cancelar=ev)
-    assert time.monotonic() - t0 < 1.5
+    assert time.monotonic() - t0 < 4.0
     assert [r["error"]["kind"] for r in res] == ["cancelado", "cancelado"]
     assert (
         all(r["texto"] for r in res)
         and res[0]["texto"] != "uno dos tres cuatro cinco seis siete ocho"
     )
     assert sum(e["tipo"] == "error" and e["kind"] == "cancelado" for e in rec.eventos) == 2
+    await tarea
 
 
 async def test_cancelar_antes_de_empezar(falso):

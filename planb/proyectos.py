@@ -416,8 +416,16 @@ def bloqueo(ruta_lock: Path, *, espera_s: float = 15.0, caduca_s: float = 60.0) 
             os.close(fd)
             yield
         finally:
-            with contextlib.suppress(OSError):
-                ruta_lock.unlink()
+            # En Windows el unlink falla si otro proceso tiene el .lock abierto un instante (lee el pid
+            # del dueño); si se ignorara, el bloqueo quedaría huérfano con el dueño vivo. Se reintenta.
+            for _ in range(150):
+                try:
+                    ruta_lock.unlink()
+                    break
+                except FileNotFoundError:
+                    break
+                except OSError:
+                    time.sleep(0.02)
 
 
 def escribir_atomico(ruta: Path, datos: str | bytes) -> None:

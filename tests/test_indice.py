@@ -6,6 +6,7 @@ import os
 import random
 import re
 import sqlite3
+import sys
 import threading
 import time
 import types
@@ -456,7 +457,10 @@ def test_gitignore_en_windows_simulado_ignora_mayusculas(entorno, monkeypatch):
         {"Registro.LOG": "palabra_log_zzz", "ok.txt": "palabra_ok_zzz", ".gitignore": "*.log\n"},
     )
     indice.reindexar(p.id)
-    assert indice.buscar("palabra log zzz")  # semántica de Linux: *.log no cubre .LOG
+    if (
+        sys.platform != "win32"
+    ):  # semántica de Linux: *.log no cubre .LOG (en Windows ya ignora mayúsculas)
+        assert indice.buscar("palabra log zzz")
     monkeypatch.setattr(proyectos, "_es_windows", lambda: True)
     indice.reindexar(p.id)
     assert indice.buscar("palabra log zzz") == []

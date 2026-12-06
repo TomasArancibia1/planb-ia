@@ -79,6 +79,10 @@ async def conectado(g: GestorMcp, fila: dict) -> dict:
 
 
 def vivo(pid: int) -> bool:
+    if sys.platform == "win32":  # os.kill(pid, 0) no sirve en Windows (WinError 87)
+        from planb import proyectos
+
+        return proyectos._proceso_vivo(pid)
     try:
         os.kill(pid, 0)
     except ProcessLookupError:
