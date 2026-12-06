@@ -58,15 +58,30 @@ function Buscar-Uv {
 Decir 'Paso 1 de 5: uv, el gestor de Python que usa Plan B.'
 $uv = Buscar-Uv
 if (-not $uv) {
-    if (-not (Preguntar 'uv no está instalado. ¿Lo instalo con el instalador oficial de Astral?' $true)) {
+    if (-not (Preguntar 'uv no está instalado. ¿Lo descargo del release oficial de Astral en GitHub y verifico su huella SHA256?' $true)) {
         Fallar 'Plan B necesita uv para instalarse.',
             'uv crea el entorno de Python y descarga la versión 3.12 si hace falta.',
             'Instálalo tú con: winget install --id=astral-sh.uv -e   y vuelve a ejecutar este script.'
     }
     try {
-        # Comando oficial de docs.astral.sh/uv/getting-started/installation, con la
-        # version fijada para que el script descargado no cambie sin que nadie lo revise.
-        powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/0.13.9/install.ps1 | iex"
+        # Descarga el zip del release fijado de uv desde GitHub y verifica su SHA256
+        # antes de extraerlo. No se ejecuta ningun script remoto.
+        $UvVersion = '0.13.9'
+        $UvSha256 = 'edd61f7f5728a56cc62455386661860bdfc7bab65872f39b0c25bdcc1d8e1beb'
+        if ($env:PROCESSOR_ARCHITECTURE -ne 'AMD64') {
+            throw 'Esta instalacion automatica de uv es solo para Windows de 64 bits (x64).'
+        }
+        $destinoUv = Join-Path $env:USERPROFILE '.local\bin'
+        $zipUv = Join-Path ([IO.Path]::GetTempPath()) "uv-$UvVersion.zip"
+        Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/astral-sh/uv/releases/download/$UvVersion/uv-x86_64-pc-windows-msvc.zip" -OutFile $zipUv
+        $hashUv = (Get-FileHash -Algorithm SHA256 -LiteralPath $zipUv).Hash.ToLower()
+        if ($hashUv -ne $UvSha256) {
+            Remove-Item -LiteralPath $zipUv -Force
+            throw "La descarga de uv no coincide con el SHA256 esperado (recibido $hashUv). No se instalo nada."
+        }
+        New-Item -ItemType Directory -Force -Path $destinoUv | Out-Null
+        Expand-Archive -LiteralPath $zipUv -DestinationPath $destinoUv -Force
+        Remove-Item -LiteralPath $zipUv -Force
     } catch {
         Fallar 'No se pudo instalar uv.',
             "El instalador de Astral falló: $($_.Exception.Message)",

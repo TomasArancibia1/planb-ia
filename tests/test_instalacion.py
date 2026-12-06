@@ -8,6 +8,7 @@ Todo lo que usa WScript.Shell, el registro o rutas con `\\` queda para probar en
 from __future__ import annotations
 
 import hashlib
+import re
 import shutil
 import struct
 import subprocess
@@ -64,10 +65,12 @@ def test_el_acceso_de_arranque_pasa_silencioso_y_los_demas_no():
 
 def test_instalar_cumple_lo_prometido():
     ps = (SCRIPTS / "instalar.ps1").read_text(encoding="utf-8-sig")
-    # método oficial de docs.astral.sh/uv/getting-started/installation
-    assert (
-        'powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"' in ps
-    )
+    # uv se descarga del release fijado de GitHub y se verifica por SHA256; nunca se canaliza a Invoke-Expression
+    assert "github.com/astral-sh/uv/releases/download/$UvVersion/" in ps
+    assert "$UvVersion = '0.13.9'" in ps
+    assert re.search(r"\$UvSha256 = '[0-9a-f]{64}'", ps)
+    assert "Get-FileHash -Algorithm SHA256" in ps and "-ne $UvSha256" in ps
+    assert "| iex" not in ps and "Invoke-Expression" not in ps
     assert "& $uv sync --no-dev --frozen" in ps
     # las claves solo se importan si el usuario pasa -ImportarClaves; el inicio con Windows es opt-in
     assert "arranque solo al iniciar sesión en Windows?' $false" in ps

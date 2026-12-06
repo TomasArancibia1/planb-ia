@@ -34,7 +34,7 @@ Do not open `instalar.ps1` by double-clicking it: Windows opens it in Notepad in
 powershell -ExecutionPolicy Bypass -File .\scripts\instalar.ps1
 ```
 
-The script installs `uv` if it is missing (with Astral's official installer, pinned to version 0.13.9; or install it yourself first with `winget install --id=astral-sh.uv -e`), creates the Python 3.12 environment, prepares your data folder `%USERPROFILE%\.planb`, and creates the "Plan B" shortcut on the desktop and in the Start menu. If it finds an existing `.env` with provider keys, it asks before copying them; it never prints them. At the end it asks whether Plan B should start automatically when you sign in (default: no). (verify on Windows)
+The script installs `uv` if it is missing (downloading Astral's pinned release 0.13.9 from GitHub and checking its SHA256 before extracting it, with no remote script executed; or install it yourself first with `winget install --id=astral-sh.uv -e`), creates the Python 3.12 environment, prepares your data folder `%USERPROFILE%\.planb`, and creates the "Plan B" shortcut on the desktop and in the Start menu. It does not search for `.env` files on its own: to copy keys, run it with `-ImportarClaves C:\path\to\.env` (it never prints them). At the end it asks whether Plan B should start automatically when you sign in (default: no). (verify on Windows)
 
 If you prefer to copy your keys by hand: `.\.venv\Scripts\python.exe -m planb importar-claves C:\path\to\.env`. It only copies the variables that Plan B knows.
 
